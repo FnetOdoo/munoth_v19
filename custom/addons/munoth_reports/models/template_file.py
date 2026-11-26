@@ -709,8 +709,15 @@ class AccountMove(models.Model):
         line_data = [i for i in self.env.cr.dictfetchall()]
         if line_data:
             return line_data
-        else:
-            return [{'price_total': 0.00, 'description': ''}]
+        # v19 fallback: read GST rates from the line taxes (group taxes hold CGST/SGST children)
+        rates = {'cgst': 0.0, 'sgst': 0.0, 'igst': 0.0}
+        for line in obj.invoice_line_ids.filtered(lambda l: l.display_type == 'product'):
+            for tax in line.tax_ids:
+                for t in (tax.children_tax_ids if tax.amount_type == 'group' else tax):
+                    key = (t.tax_group_id.name or '').strip().lower()
+                    if key in rates and not rates[key]:
+                        rates[key] = t.amount
+        return [dict(rates, price_total=0.00, description='', hsn=False, price_subtotal=0.0)]
 
     def get_tds_des(self, obj):
         # Migration v15→v19: account_tax_group.name is now JSONB in Odoo 19.

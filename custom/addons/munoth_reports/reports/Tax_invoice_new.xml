@@ -226,16 +226,16 @@
                                         <span t-field="doc.product_id.l10n_in_hsn_code"/>
                                     </td>
                                     <td style="text-align:center;border: 1px solid black;">
-                                        <span t-esc="'%.0f'%doc.quantity"/>
+                                        <span t-out="doc.quantity" t-options='{"widget": "float", "precision": 0}'/>
                                     </td>
                                     <td style="text-align:center;border: 1px solid black;">
                                         <span t-esc="doc.product_uom_id.name"/>
                                     </td>
                                     <td style="text-align:center;border: 1px solid black;">
-                                        <span t-esc="'%.2f'%doc.price_unit"/>
+                                        <span t-out="doc.price_unit" t-options='{"widget": "float", "precision": 2}'/>
                                     </td>
                                     <td style="text-align:right;border: 1px solid black;">
-                                        <span t-esc="'{:,}.00'.format(int(doc.price_total)) if doc.price_total else '0.00'"/>
+                                        <span t-out="doc.price_total" t-options='{"widget": "float", "precision": 2}'/>
                                     </td>
                                 </t>
                             </tr>

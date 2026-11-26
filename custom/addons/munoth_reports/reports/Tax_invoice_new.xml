@@ -278,7 +278,7 @@
                                             </td>
                                         </t>
                                         <td style="padding-left:10px;text-align:right;border-right: 1px solid black;">
-                                            <span t-esc="o.get_tax_totals(o)[0]['cgst']"/>
+                                            <span t-out="o.get_tax_totals(o)[0]['cgst']" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
                                         </td>
                                     </tr>
                                 </t>
@@ -293,7 +293,7 @@
                                             </td>
                                         </t>
                                         <td style="padding-left:10px;text-align:right;border-right: 1px solid black;border-bottom: 1px solid black;">
-                                            <span t-esc="o.get_tax_totals(o)[0]['sgst']"/>
+                                            <span t-out="o.get_tax_totals(o)[0]['sgst']" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
                                         </td>
                                     </tr>
                                 </t>

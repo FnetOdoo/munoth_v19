@@ -261,17 +261,14 @@
                                 <th name="th_description">
                                     <strong>Description</strong>
                                 </th>
-                                <th name="th_taxes">
-                                    <strong>Taxes</strong>
-                                </th>
                                 <th name="th_quantity" class="text-right">
                                     <strong>Quantity</strong>
                                 </th>
                                 <th name="th_price_unit" class="text-right">
                                     <strong>Unit Price</strong>
                                 </th>
-                                <th name="th_discount" class="text-right">
-                                    <strong>Disc.(%)</strong>
+                                <th name="th_taxes" class="text-right">
+                                    <strong>Taxes</strong>
                                 </th>
                                 <th name="th_amount" class="text-right">
                                     <strong>Amount</strong>
@@ -296,9 +293,6 @@
                                         <td id="product" t-att-style="row_bg">
                                             <span t-field="line.name"/>
                                         </td>
-                                        <td name="td_taxes" t-att-style="row_bg">
-                                            <span t-esc="', '.join(map(lambda x: x.name, line.tax_ids))"/>
-                                        </td>
                                         <td class="text-right" t-att-style="row_bg">
                                             <span t-field="line.product_qty"/>
                                             <span t-field="line.product_uom_id.name" groups="uom.group_uom"/>
@@ -306,8 +300,8 @@
                                         <td class="text-right" t-att-style="row_bg">
                                             <span t-field="line.price_unit"/>
                                         </td>
-                                        <td class="text-right" t-att-style="row_bg">
-                                            <span t-field="line.discount"/>
+                                        <td name="td_taxes" class="text-right" t-att-style="row_bg">
+                                            <span t-esc="', '.join(map(lambda x: x.name, line.tax_ids))"/>
                                         </td>
                                         <td class="text-right" t-att-style="row_bg">
                                             <span t-field="line.price_subtotal"
@@ -372,7 +366,14 @@
                         </div>
                     </div>
 
-                    <p t-field="o.note"/>
+                    <t t-set="co_bank" t-value="o.company_id.partner_id.bank_ids[:1]"/>
+                    <div t-if="co_bank" style="width:100%;border:1px solid black;font-size:15px;padding:6px 10px;margin-bottom:8px;page-break-inside:avoid;">
+                        <b><u>Bank Details:</u></b><br/>
+                        Bank Holder : <span t-esc="co_bank.acc_holder_name or o.company_id.name"/><br/>
+                        Bank Name : <span t-esc="co_bank.bank_id.name"/><br/>
+                        Bank Account Number : <span t-esc="co_bank.acc_number"/><br/>
+                        Bank IFSC : <span t-esc="co_bank.bank_id.bic"/>
+                    </div>
 
                     <div style="width:100%;border:1px solid black;font-size:15px;overflow: hidden;page-break-inside: avoid;">
                         <div style="width:50%;float:left;padding-left:10px;page-break-inside:avoid;">

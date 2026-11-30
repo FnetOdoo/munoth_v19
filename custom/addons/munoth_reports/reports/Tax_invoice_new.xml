@@ -20,18 +20,12 @@
                 <t t-set="company" t-value="res_company"></t>
             </t>
             <div class="header">
-                <div style="text-align:right; font-size:22px; font-weight:bold; color:black; margin-bottom:4px;">
-                    <t t-if="o.move_type == 'out_invoice'">TAX INVOICE</t>
-                    <t t-if="o.move_type == 'out_refund'">CREDIT NOTE</t>
-                    <t t-if="o.move_type == 'in_invoice'">VENDOR BILL</t>
-                    <t t-if="o.move_type == 'in_refund'">VENDOR DEBIT NOTE</t>
-                </div>
                 <div style="display:table; width:100%;">
                     <div style="display:table-row;">
                         <div style="display:table-cell; width:15%; vertical-align:middle;">
                             <img t-if="company.logo" t-att-src="image_data_uri(company.logo)" style="width:125px;" alt="Logo"/>
                         </div>
-                        <div class="company_address" style="display:table-cell; width:50%; padding-left:20px; vertical-align:middle;">
+                        <div class="company_address" style="display:table-cell; width:50%; padding-left:20px; vertical-align:top;">
                             <div style="font-size:21px; font-weight:bold; text-transform:uppercase; color:#444;">
                                 <span t-field="company.name"/>
                             </div>
@@ -46,7 +40,13 @@
                                 <t t-if="company.phone"><br/>Phone: <span t-field="company.phone"/></t>
                             </div>
                         </div>
-                        <div style="display:table-cell; width:35%; font-size:13px; color:#636363; text-align:right; vertical-align:middle;">
+                        <div style="display:table-cell; width:35%; font-size:13px; color:#636363; text-align:right; vertical-align:top;">
+                            <div style="font-size:21px; font-weight:bold; color:black; margin-bottom:6px;">
+                                <t t-if="o.move_type == 'out_invoice'">TAX INVOICE</t>
+                                <t t-if="o.move_type == 'out_refund'">CREDIT NOTE</t>
+                                <t t-if="o.move_type == 'in_invoice'">VENDOR BILL</t>
+                                <t t-if="o.move_type == 'in_refund'">VENDOR DEBIT NOTE</t>
+                            </div>
                             <!-- E-invoice details: shown when the invoice has an e-invoice QR / IRN -->
                             <t t-if="o.einvoice_id and o.einvoice_id.signedqrcode">
                                 <img t-att-src="'/report/barcode/?barcode_type=%s&amp;value=%s&amp;width=%s&amp;height=%s' % ('QR', o.einvoice_id.signedqrcode, 150, 150)" style="width:150px;height:150px;"/>

@@ -175,8 +175,17 @@
                         </t>
                         <t t-if="o.project_description"><span t-field="o.project_description"/><br/></t>
                         <!-- Bank details (company) + Authorised signatory -->
+                        <t t-set="co_bank" t-value="o.partner_bank_id or o.company_id.partner_id.bank_ids[:1]"/>
                         <div class="row" style="margin-top:15px;page-break-inside:avoid;">
-                            <div class="col-6"/>
+                            <div class="col-6">
+                                <t t-if="co_bank">
+                                    <strong>Bank Details:</strong><br/>
+                                    Bank Holder : <span t-esc="co_bank.acc_holder_name or o.company_id.name"/><br/>
+                                    Bank Name : <span t-esc="co_bank.bank_id.name"/><br/>
+                                    Bank Account Number : <span t-esc="co_bank.acc_number"/><br/>
+                                    Bank IFSC : <span t-esc="co_bank.bank_id.bic"/>
+                                </t>
+                            </div>
                             <div class="col-6" style="text-align:right;">
                                 For <span t-esc="o.company_id.name"/><br/>
                                 <img t-att-src="'/munoth_reports/static/img/munoth_sign.jpg'" style="width:200px;"/><br/>

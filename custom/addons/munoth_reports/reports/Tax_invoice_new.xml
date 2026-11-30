@@ -111,300 +111,129 @@
             <t t-call="web.html_container">
                 <t t-call="web.basic_layout">
                     <t t-call="munoth_reports.tax_invoice_custom_header"/>
-                    <div class="page">
-                        <div style="height:10px;border:1px solid black;background: black;">
-
+                    <div class="page" style="font-size:15px;">
+                        <t t-set="ship" t-value="o.partner_shipping_id or o.partner_id"/>
+                        <!-- Billing / Delivery address (PO style) -->
+                        <div class="row" style="padding-top:10px;">
+                            <div class="col-6" style="color:#636363;">
+                                <strong>Billing Address:</strong>
+                                <div t-field="o.partner_id" t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": True}'/>
+                                <t t-if="o.partner_id.vat"><strong>GSTIN:</strong> <span t-field="o.partner_id.vat"/></t>
+                            </div>
+                            <div class="col-6" style="color:#636363;">
+                                <strong>Delivery Address:</strong>
+                                <div t-if="o.partner_shipping_id" t-field="o.partner_shipping_id" t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": True}'/>
+                                <div t-else="" t-field="o.partner_id" t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": True}'/>
+                                <t t-if="ship.vat"><strong>GSTIN:</strong> <span t-esc="ship.vat"/></t>
+                            </div>
                         </div>
-                        <table style="font-size:15px;border: 1px solid black; width:100%;padding-left:2px;"  class="table table-borderless">
-                            <tr style="font-size:15px;background: white;">
-                                <td style="width:60%; padding: 10px;">
-                                    <strong>BILL TO:</strong>
-                                    <span t-field="o.partner_id"/>
-                                    <br/>
-                                    <t t-if="o.partner_id.street">
-                                        <span t-field="o.partner_id.street"/>
-                                    </t>
-                                    <t t-if="o.partner_id.street2">,
-                                        <span t-field="o.partner_id.street2"/>
-                                    </t>
-                                    <t t-if="o.partner_id.city">,
-                                        <span t-field="o.partner_id.city"/>
-                                    </t>
-                                    <t t-if="o.partner_id.state_id">,
-                                        <span t-field="o.partner_id.state_id.name"/>
-                                    </t>
-                                    <t t-if="o.partner_id.zip">.
-                                    </t>
-                                    <span t-field="o.partner_id.zip"/>
-                                    <br/>
-                                    <strong>GST:</strong>
-                                    <t t-if="o.partner_id.vat">
-                                        <span t-field="o.partner_id.vat"/>
-                                    </t>
-                                </td>
-                                <td style="width:40%;">
-                                    <strong>Invoice Date:</strong>
-                                    <t t-if="o.invoice_date">
-                                        <span t-field="o.invoice_date"/>
-                                    </t>
-                                    <br/>
-                                    <strong>Invoice No:</strong>
-                                    <t t-if="o.invoice_date">
-                                        <span t-field="o.name"/>
-                                    </t>
-                                    <br/>
-                                    <br/>
-                                    <strong>Buyer's PO No:</strong>
-                                    <t t-if="o.buyer">
-                                        <span t-field="o.buyer"/>
-                                    </t>
-                                    <br/>
-                                    <strong>Buyer's PO Date:</strong>
-                                    <t t-if="o.buyer_date">
-                                        <span t-field="o.buyer_date"/>
-                                    </t>
-                                </td>
-                            </tr>
-                        </table>
-                        <table style="font-size:15px;border: 1px solid black; width:100%;padding-left:2px;"  class="table table-borderless">
-                            <tr style="font-size:15px;background: white;;">
-                                <td style="width:60%; padding: 10px;">
-                                    <strong>Delivery Address:</strong>
-                                    <br/>
-                                    <span t-field="o.partner_id"/>
-                                    <br/>
-                                    <t t-if="o.partner_id.street">
-                                        <span t-field="o.partner_id.street"/>
-                                    </t>
-                                    <t t-if="o.partner_id.street2">,
-                                        <span t-field="o.partner_id.street2"/>
-                                    </t>
-                                    <t t-if="o.partner_id.city">,
-                                        <span t-field="o.partner_id.city"/>
-                                    </t>
-                                    <t t-if="o.partner_id.state_id">,
-                                        <span t-field="o.partner_id.state_id.name"/>
-                                    </t>
-                                    <t t-if="o.partner_id.zip">.
-                                    </t>
-                                    <span t-field="o.partner_id.zip"/>
-                                    <br/>
-                                    <strong>GST:</strong>
-                                    <t t-if="o.partner_id.vat">
-                                        <span t-field="o.partner_id.vat"/>
-                                    </t>
-                                </td>
-                                <td style="width:40%;">
-                                    <strong>Place of Supply:</strong>
-                                    <t t-if="o.partner_id.state_id.name">
-                                        <span t-field="o.partner_id.state_id.name"/>
-                                    </t>
-                                </td>
-                            </tr>
-                        </table>
-                        <table class="table table-bordered" style="font-size:12px;border: 1px solid black;">
-                            <tr style="font-size:12px;background: white;line-height: 0.8;border: 1px solid black;">
-                                <th style="border: 1px solid black;">S.No</th>
-                                <th style="border: 1px solid black;">Description</th>
-                                <th style="border: 1px solid black;">HSN Code</th>
-                                <th style="border: 1px solid black;">Quantity</th>
-                                <th style="border: 1px solid black;">UOM</th>
-                                <th style="border: 1px solid black;">Rate</th>
-                                <th style="border: 1px solid black;">Amount</th>
-                            </tr>
-                            <t t-set="counter" t-value="1"/>
-                            <tr t-foreach="o.invoice_line_ids" t-as="doc" style="font-size:12px;background: white;border: 1px solid black;">
-                                <t t-if="doc.product_id">
-                                    <td style="text-align:center;border: 1px solid black;">
-                                        <t t-esc="counter"/>
-                                        <t t-set="counter" t-value="counter+1"/>
-                                    </td>
-                                    <td style="border: 1px solid black;">
-                                        <span t-field="doc.name"/>
-                                    </td>
-                                    <td style="border: 1px solid black;">
-                                        <span t-field="doc.product_id.l10n_in_hsn_code"/>
-                                    </td>
-                                    <td style="text-align:center;border: 1px solid black;">
-                                        <span t-out="doc.quantity" t-options='{"widget": "float", "precision": 0}'/>
-                                    </td>
-                                    <td style="text-align:center;border: 1px solid black;">
-                                        <span t-esc="doc.product_uom_id.name"/>
-                                    </td>
-                                    <td style="text-align:center;border: 1px solid black;">
-                                        <span t-out="doc.price_unit" t-options='{"widget": "float", "precision": 2}'/>
-                                    </td>
-                                    <td style="text-align:right;border: 1px solid black;">
-                                        <span t-out="doc.price_total" t-options='{"widget": "float", "precision": 2}'/>
-                                    </td>
-                                </t>
-                            </tr>
-
-                            <tr style="font-size:12px;background: white;line-height: 0.1;border: 1px solid black;">
-                                <td colspan="6" style="padding-left:10px;text-align:right;border: 1px solid black;">
-                                    Total Value
-                                </td>
-                                <td style="padding-left:10px;text-align:right;border: 1px solid black;">
-                                    <span t-field="o.amount_untaxed"/>
-                                </td>
-                            </tr>
-                            <!-- Migration v15→v19: tax_totals_json removed; tax_totals is now a dict -->
-                            <!-- Migration v15→v19: tax_totals_json removed; tax_totals is now a dict -->
-                            <t t-set="tax_totals" t-value="o.tax_totals or {}"/>
-                            <t t-if="tax_totals.get('subtotals') or tax_totals.get('groups_by_subtotal')">
-                                <t t-if="o.get_tax_totals(o)[0]['igst'] > 0">
-                                    <tr style="font-size:12px;background: white;line-height: 0.1;border: 1px solid black;">
-                                        <td colspan="5" style="text-align:right;border-left: 1px solid black;border-bottom: 1px solid black;">
-                                            Add: IGST
-                                        </td>
-                                        <t t-if="o.get_tax_des(o)">
-                                            <td style="padding-left:10px;text-align:left;border-right: 1px solid black;border-bottom: 1px solid black;">
-                                                <span t-esc="'{:.0f}%'.format((o.get_tax_des(o)[0].get('igst') or 0))"/>
-                                            </td>
-                                        </t>
-                                        <td style="padding-left:10px;text-align:right;border-right: 1px solid black;border-bottom: 1px solid black;">
-                                            <t t-esc="'{:,.2f}'.format(o.get_tax_totals(o)[0].get('igst', 0))"/>
-                                        </td>
-                                    </tr>
-                                </t>
-                                <t t-if="o.get_tax_totals(o)[0]['cgst'] > 0">
-                                    <tr style="font-size:12px;background: white;line-height: 0.1;border: 1px solid black;">
-                                        <td colspan="4" style="text-align:right;border-left: 1px solid black;">Add:
-                                            CGST
-                                        </td>
-                                        <t t-if="o.get_tax_des(o)">
-                                            <td style="padding-left:10px;text-align:left;border-right: 1px solid black;">
-                                                <span t-esc="'{:.1f}%'.format((o.get_tax_des(o)[0].get('cgst') or 0))"/>
-                                            </td>
-                                        </t>
-                                        <td style="padding-left:10px;text-align:right;border-right: 1px solid black;">
-                                            <span t-out="o.get_tax_totals(o)[0]['cgst']" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
-                                        </td>
-                                    </tr>
-                                </t>
-                                <t t-if="o.get_tax_totals(o)[0]['sgst'] > 0">
-                                    <tr style="font-size:12px;background: white;line-height: 0.1;border: 1px solid black;">
-                                        <td colspan="4" style="text-align:right;border-left: 1px solid black;border-bottom: 1px solid black;">
-                                            Add: SGST
-                                        </td>
-                                        <t t-if="o.get_tax_des(o)">
-                                            <td style="padding-left:10px;text-align:left;border-right: 1px solid black;border-bottom: 1px solid black;">
-                                                <span t-esc="'{:.1f}%'.format((o.get_tax_des(o)[0].get('sgst') or 0))"/>
-                                            </td>
-                                        </t>
-                                        <td style="padding-left:10px;text-align:right;border-right: 1px solid black;border-bottom: 1px solid black;">
-                                            <span t-out="o.get_tax_totals(o)[0]['sgst']" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
-                                        </td>
-                                    </tr>
-                                </t>
-                            </t>
-                            <tr style="font-size:12px;background: white;line-height: 0.1;border: 1px solid black;">
-                                <td colspan="6" style="padding-left:10px;text-align:right;border: 1px solid black;">
-                                    Grand Total
-                                </td>
-                                <td style="padding-left:10px;text-align:right;border: 1px solid black;">
-                                    <span t-field="o.amount_total"/>
-                                </td>
-                            </tr>
-                            <tr style="font-size:12px;background: white;line-height: 0.1;border: 1px solid black;">
-                                <td colspan="7" style="padding-left:10px;text-align:left;border: 1px solid black;">
-                                    Amount (in words):
-                                    <span t-esc="o.amount_total_words"/>
-                                </td>
-                            </tr>
-                        </table>
-                        <table style="font-size:15px;width:100%;padding-left:2px;"  class="table table-borderless">
-                            <tr style="font-size:15px;background: white;">
-                                <t t-foreach="o.terms_conditions_ids" t-as="t">
-                                    <b>
-                                        <span t-esc="t.terms_conditions_id.name"/>:
-                                        <span t-esc="t.terms_conditions_value_ids.value"/>
-                                    </b>
-                                    <br/>
-                                </t>
-                                <!--                                <t t-if="o.invoice_payment_term_id.name">-->
-                                <!--                                    <strong>Payment Terms:</strong>-->
-                                <!--                                    <span t-field="o.invoice_payment_term_id.name"/>-->
-                                <!--                                    <br/>-->
-                                <!--                                </t>-->
-                                <!--                                <t t-if="o.proforma_no">-->
-                                <!--                                    <strong>Proforma Invoice No:</strong>-->
-                                <!--                                    <span t-esc="o.proforma_no"/>-->
-                                <!--                                    <br/>-->
-                                <!--                                </t>-->
-                                <!--                                <t t-if="o.proforma_date">-->
-                                <!--                                    <strong>Date:</strong>-->
-                                <!--                                    <span t-field="o.proforma_date"/>-->
-                                <!--                                    <br/>-->
-                                <!--                                </t>-->
-                                <!--                                <t t-if="o.letter_credit">-->
-                                <!--                                    <strong>Letter of Credit Reference no:</strong>-->
-                                <!--                                    <span t-esc="o.letter_credit"/>-->
-                                <!--                                    <br/>-->
-                                <!--                                </t>-->
-                                <!--                                <t t-if="o.date_lc">-->
-                                <!--                                    <strong>Date of LC:</strong>-->
-                                <!--                                    <span t-field="o.date_lc"/>-->
-                                <!--                                    <br/>-->
-                                <!--                                </t>-->
-                                <t t-if="o.project_description">
-                                    <span t-field="o.project_description"/>
-                                </t>
-                                <t t-if="o.partner_id.bank_ids">
-                                    <strong>Issuing Bank and Address:</strong>
-                                    <br/>
-                                    Bank Name :
-                                    <t t-esc="o.get_partner_bank(o)[0]['bank_name']"/>
-                                    <br/>
-                                    Bank Address :<t t-esc="o.get_partner_bank(o)[0]['street']"/>,
-                                    <t t-esc="o.get_partner_bank(o)[0]['street2']"/>,
-                                    <t t-esc="o.get_partner_bank(o)[0]['city']"/>,
-                                    <t t-esc="o.get_partner_bank(o)[0]['state']"/>,
-                                    <t t-esc="o.get_partner_bank(o)[0]['zip']"/>,
-                                    <t t-esc="o.get_partner_bank(o)[0]['country']"/>.
-                                    <br/>
-                                </t>
-                            </tr>
-                            <tr>
-                                <td>
-                                    <b>Company's Bank Details</b>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    Bank Name :
-                                    <t t-esc="o.get_bank(o)[0]['bank_name']"/>
-                                    <br/>
-                                    Bank Number :
-                                    <t t-esc="o.get_bank(o)[0]['bank_number']"/>
-                                    <br/>
-                                    Branch &amp; IFSC IFSC :
-                                    <t t-esc="o.get_bank(o)[0]['bank_ifsc']"/>
-                                    <br/>
-                                </td>
-                            </tr>
-                            <br/>
-                            <br/>
-                            <tr style="text-align:right;background: white;">
-                                <td colspan="6">For
-                                    <span t-esc="o.company_id.name"/>
-                                    <div class="text-right">
-                                        <img t-att-src="'/munoth_reports/static/img/munoth_sign.jpg'" style="width: 220px; padding-bottom: 0px;"/>
-                                    </div>
-                                    <span>Authorised Signatory</span>
-                                </td>
-                            </tr>
-                        </table>
                         <br/>
-                        <br/>
-                        <br/>
-                        <div>
-                            <p style="width:100%;fon-size:13px;text-align:center;">
-                                <i>This is a computer-generated document. Does not require a Signature</i>
-                            </p>
+                        <h3 style="color:#636363;">
+                            <t t-if="o.move_type == 'out_refund'">Credit Note No: </t>
+                            <t t-else="">Sale Invoice No: </t>
+                            <span t-field="o.name"/>
+                        </h3>
+                        <div id="informations" class="row mt-3 mb-3">
+                            <div class="col-4">
+                                <strong>Buyer's PO Number &amp; Date:</strong>
+                                <p class="m-0" style="color:#636363;">
+                                    <span t-if="o.buyer" t-field="o.buyer"/>
+                                    <t t-if="o.buyer_date"> dt: <span t-field="o.buyer_date"/></t>
+                                </p>
+                            </div>
+                            <div class="col-4">
+                                <strong>Place of Supply:</strong>
+                                <p class="m-0" style="color:#636363;" t-esc="(o.l10n_in_state_id or ship.state_id).name"/>
+                            </div>
+                            <div class="col-4">
+                                <strong>Sale Invoice Date:</strong>
+                                <p class="m-0" style="color:#636363;" t-field="o.invoice_date"/>
+                            </div>
                         </div>
-
-
+                        <!-- Lines (PO style) -->
+                        <table style="border-top:1px solid #636363;" class="table table-borderless">
+                            <thead>
+                                <tr>
+                                    <th><strong>S.No</strong></th>
+                                    <th><strong>Description</strong></th>
+                                    <th><strong>HSN Code</strong></th>
+                                    <th class="text-end"><strong>Quantity</strong></th>
+                                    <th class="text-end"><strong>Unit Price</strong></th>
+                                    <th class="text-end"><strong>Taxes</strong></th>
+                                    <th class="text-end"><strong>Amount</strong></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="counter" t-value="0"/>
+                                <t t-foreach="o.invoice_line_ids" t-as="line">
+                                    <t t-if="line.display_type == 'product'">
+                                        <t t-set="counter" t-value="counter + 1"/>
+                                        <t t-set="row_bg" t-value="'background-color:#f0f0f5;' if counter % 2 else ''"/>
+                                        <tr>
+                                            <td t-att-style="row_bg"><t t-esc="counter"/></td>
+                                            <td t-att-style="row_bg"><span t-field="line.name"/></td>
+                                            <td t-att-style="row_bg"><span t-esc="line.l10n_in_hsn_code or line.product_id.l10n_in_hsn_code or ''"/></td>
+                                            <td class="text-end" t-att-style="row_bg">
+                                                <span t-out="line.quantity" t-options='{"widget": "float", "precision": 2}'/>
+                                                <span t-esc="line.product_uom_id.name"/>
+                                            </td>
+                                            <td class="text-end" t-att-style="row_bg"><span t-out="line.price_unit" t-options='{"widget": "float", "precision": 2}'/></td>
+                                            <td class="text-end" t-att-style="row_bg"><span t-esc="', '.join(line.tax_ids.mapped(lambda t: t.invoice_label or t.name))"/></td>
+                                            <td class="text-end" t-att-style="row_bg"><span t-field="line.price_subtotal" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/></td>
+                                        </tr>
+                                    </t>
+                                    <tr t-if="line.display_type == 'line_section'" class="fw-bold"><td colspan="99"><span t-field="line.name"/></td></tr>
+                                    <tr t-if="line.display_type == 'line_note'" class="fst-italic"><td colspan="99"><span t-field="line.name"/></td></tr>
+                                </t>
+                            </tbody>
+                        </table>
+                        <!-- Totals (PO style, right side) -->
+                        <div id="total" class="row justify-content-end">
+                            <div class="col-5">
+                                <table class="table table-borderless">
+                                    <tr style="border-top:1px solid grey;">
+                                        <td><strong>Untaxed Amount</strong></td>
+                                        <td class="text-end"><span t-field="o.amount_untaxed" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/></td>
+                                    </tr>
+                                    <t t-foreach="(o.tax_totals or {}).get('subtotals', [])" t-as="subtotal">
+                                        <tr t-foreach="subtotal['tax_groups']" t-as="tax_group">
+                                            <td><strong t-esc="tax_group['group_name']"/></td>
+                                            <td class="text-end"><span t-esc="tax_group['tax_amount_currency']" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/></td>
+                                        </tr>
+                                    </t>
+                                    <tr style="border-top:1px solid grey;">
+                                        <td><strong>Total</strong></td>
+                                        <td class="text-end"><strong><span t-field="o.amount_total" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/></strong></td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                        <p><strong>Amount (in words):</strong> <span t-esc="o.amount_total_words"/></p>
+                        <t t-foreach="o.terms_conditions_ids" t-as="t">
+                            <b><span t-esc="t.terms_conditions_id.name"/>: <span t-esc="t.terms_conditions_value_ids.value"/></b><br/>
+                        </t>
+                        <t t-if="o.project_description"><span t-field="o.project_description"/><br/></t>
+                        <!-- Bank details (company) + Authorised signatory -->
+                        <t t-set="co_bank" t-value="o.partner_bank_id or o.company_id.partner_id.bank_ids[:1]"/>
+                        <div class="row" style="margin-top:15px;page-break-inside:avoid;">
+                            <div class="col-6">
+                                <t t-if="co_bank">
+                                    <strong>Bank Details:</strong><br/>
+                                    Bank Holder : <span t-esc="co_bank.acc_holder_name or o.company_id.name"/><br/>
+                                    Bank Name : <span t-esc="co_bank.bank_id.name"/><br/>
+                                    Bank Account Number : <span t-esc="co_bank.acc_number"/><br/>
+                                    Bank IFSC : <span t-esc="co_bank.bank_id.bic"/>
+                                </t>
+                            </div>
+                            <div class="col-6" style="text-align:right;">
+                                For <span t-esc="o.company_id.name"/><br/>
+                                <img t-att-src="'/munoth_reports/static/img/munoth_sign.jpg'" style="width:200px;"/><br/>
+                                <strong>Authorised Signatory</strong>
+                            </div>
+                        </div>
+                        <p style="width:100%;font-size:13px;text-align:center;margin-top:20px;">
+                            <i>This is a computer-generated document. Does not require a Signature</i>
+                        </p>
                     </div>
                 </t>
             </t>

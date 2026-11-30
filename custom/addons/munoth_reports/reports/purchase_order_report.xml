@@ -122,7 +122,18 @@
                                 </strong>
                             </div>
                         </div>
-                        <!-- Doc No / Rev No box removed on request -->
+                        <div id="po_header" style="width:15%; font-size: 16px;color:#636363;">
+                            <!-- Show fields from PO record, or fallback to Company defaults if empty -->
+                            <strong>Doc No:</strong>
+                            <span t-esc="o.doc_no or company.doc_no"/>
+                            <br/>
+                            <strong>Rev No:</strong>
+                            <span t-esc="o.rev_no or company.rev_no"/>
+                            <br/>
+                            <strong>Date:</strong>
+                            <span t-esc="(o.rev_date or company.rev_date)"
+                                  t-options='{"widget": "date","format": "dd-MM-yyyy"}'/>
+                        </div>
                     </div>
                     <br/>
                     <div style="border-bottom: 1px solid #dee2e6;"/>
@@ -195,7 +206,7 @@
                     <t t-set="o" t-value="o.with_context(lang=o.partner_id.lang)"/>
                     <div class="row" style="padding-top: 10px;">
                         <div class="col-6" style="font-size: 16px;color:#636363; ">
-                            <strong>Billing Address:</strong>
+                            <strong>Shipping address:</strong>
                             <br/>
                             <div t-field="o.company_id.partner_id"
                                  t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": True}'/>
@@ -205,7 +216,7 @@
                             </t>
                         </div>
                         <div class="col-6" style="font-size: 16px;color:#636363; padding-left: 20px;">
-                            <strong>Shipping Address:</strong>
+                            <strong>Vendor:</strong>
                             <br/>
                             <div t-field="o.partner_id"
                                  t-options='{"widget": "contact", "fields": ["address", "name", "phone", "email"], "no_marker": True}'/>
@@ -220,7 +231,7 @@
                         for Quotation #
                         <span t-field="o.name"/>
                     </h3>
-                    <h3 style="color:#636363;" t-if="o.state in ['purchase', 'done']">Sale Invoice No:
+                    <h3 style="color:#636363;" t-if="o.state in ['purchase', 'done']">Purchase Order #
                         <span t-field="o.name"/>
                     </h3>
                     <h3 style="color:#636363;" t-if="o.state == 'cancel'">Cancelled Purchase Order #
@@ -228,12 +239,16 @@
                     </h3>
 
                     <div id="informations" class="row mt32 mb32">
+                        <div t-if="o.user_id" class="col-3 bm-2">
+                            <strong style="color:black;">Purchase Representative:</strong>
+                            <p style="color:#636363;" t-field="o.user_id" class="m-0"/>
+                        </div>
                         <div t-if="o.partner_ref" class="col-3 bm-2">
                             <strong style="color:black;">Your Order Reference:</strong>
                             <p style="color:#636363;" t-field="o.partner_ref" class="m-0"/>
                         </div>
                         <div t-if="o.date_order" class="col-3 bm-2">
-                            <strong style="color:black;">Sale Invoice Date:</strong>
+                            <strong style="color:black;">Order Date:</strong>
                             <p style="color:#636363;" t-field="o.date_order" class="m-0"/>
                         </div>
                     </div>
@@ -246,8 +261,8 @@
                                 <th name="th_description">
                                     <strong>Description</strong>
                                 </th>
-                                <th name="th_hsn">
-                                    <strong>HSN Code</strong>
+                                <th name="th_taxes">
+                                    <strong>Taxes</strong>
                                 </th>
                                 <th name="th_quantity" class="text-right">
                                     <strong>Quantity</strong>
@@ -255,8 +270,8 @@
                                 <th name="th_price_unit" class="text-right">
                                     <strong>Unit Price</strong>
                                 </th>
-                                <th name="th_taxes" class="text-right">
-                                    <strong>Taxes</strong>
+                                <th name="th_discount" class="text-right">
+                                    <strong>Disc.(%)</strong>
                                 </th>
                                 <th name="th_amount" class="text-right">
                                     <strong>Amount</strong>
@@ -281,8 +296,8 @@
                                         <td id="product" t-att-style="row_bg">
                                             <span t-field="line.name"/>
                                         </td>
-                                        <td name="td_hsn" t-att-style="row_bg">
-                                            <span t-esc="line.product_id.l10n_in_hsn_code or ''"/>
+                                        <td name="td_taxes" t-att-style="row_bg">
+                                            <span t-esc="', '.join(map(lambda x: x.name, line.tax_ids))"/>
                                         </td>
                                         <td class="text-right" t-att-style="row_bg">
                                             <span t-field="line.product_qty"/>
@@ -291,8 +306,8 @@
                                         <td class="text-right" t-att-style="row_bg">
                                             <span t-field="line.price_unit"/>
                                         </td>
-                                        <td name="td_taxes" class="text-right" t-att-style="row_bg">
-                                            <span t-esc="', '.join(map(lambda x: x.name, line.tax_ids))"/>
+                                        <td class="text-right" t-att-style="row_bg">
+                                            <span t-field="line.discount"/>
                                         </td>
                                         <td class="text-right" t-att-style="row_bg">
                                             <span t-field="line.price_subtotal"
@@ -357,6 +372,7 @@
                         </div>
                     </div>
 
+                    <p t-field="o.note"/>
 
                     <div style="width:100%;border:1px solid black;font-size:15px;overflow: hidden;page-break-inside: avoid;">
                         <div style="width:50%;float:left;padding-left:10px;page-break-inside:avoid;">
@@ -547,13 +563,6 @@
                             <br/>
                             9.All the supplies shall be accompanied by the delivery challan and other commercial
                             documents.
-                        </div>
-                        <div style="width:100%;font-size:15px;padding-top:30px;text-align:right;page-break-inside:avoid;">
-                            For <span t-esc="o.company_id.name"/>
-                            <br/>
-                            <img t-att-src="'/munoth_reports/static/img/munoth_sign.jpg'" style="width: 180px;"/>
-                            <br/>
-                            <b>Authorised Signatory</b>
                         </div>
                     </div>
                 </t>

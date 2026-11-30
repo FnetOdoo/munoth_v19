@@ -71,16 +71,17 @@
                     <div class="page" style="font-size:15px;">
                         <t t-set="ship" t-value="o.partner_shipping_id or o.partner_id"/>
                         <!-- Billing / Delivery address (PO style) -->
-                        <div class="row" style="padding-top:10px;">
+                        <div class="row" style="padding-top:0px;">
                             <div class="col-6" style="color:#636363;padding-right:25px;">
                                 <strong>Billing Address:</strong>
-                                <div t-field="o.partner_id" t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": True}'/>
+                                <div><strong t-esc="o.partner_id.name"/></div>
+                                <div t-esc="', '.join(x for x in [o.partner_id.street, o.partner_id.street2, o.partner_id.city, o.partner_id.state_id.name, o.partner_id.zip, o.partner_id.country_id.name] if x)"/>
                                 <t t-if="o.partner_id.vat"><strong>GSTIN:</strong> <span t-field="o.partner_id.vat"/></t>
                             </div>
                             <div class="col-6" style="color:#636363;padding-left:25px;">
                                 <strong>Delivery Address:</strong>
-                                <div t-if="o.partner_shipping_id" t-field="o.partner_shipping_id" t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": True}'/>
-                                <div t-else="" t-field="o.partner_id" t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": True}'/>
+                                <div><strong t-esc="ship.name"/></div>
+                                <div t-esc="', '.join(x for x in [ship.street, ship.street2, ship.city, ship.state_id.name, ship.zip, ship.country_id.name] if x)"/>
                                 <t t-if="ship.vat"><strong>GSTIN:</strong> <span t-esc="ship.vat"/></t>
                             </div>
                         </div>
@@ -109,16 +110,16 @@
                             </div>
                         </div>
                         <!-- Lines (PO style) -->
-                        <table style="border-top:1px solid #636363;" class="table table-borderless">
+                        <table style="border-top:1px solid #636363;font-size:13px;table-layout:fixed;width:100%;" class="table table-borderless">
                             <thead>
-                                <tr>
-                                    <th><strong>S.No</strong></th>
-                                    <th><strong>Description</strong></th>
-                                    <th><strong>HSN Code</strong></th>
-                                    <th class="text-end"><strong>Quantity</strong></th>
-                                    <th class="text-end"><strong>Unit Price</strong></th>
-                                    <th class="text-end"><strong>Taxes</strong></th>
-                                    <th class="text-end"><strong>Amount</strong></th>
+                                <tr style="white-space:nowrap;">
+                                    <th style="width:6%;"><strong>S.No</strong></th>
+                                    <th style="width:32%;"><strong>Description</strong></th>
+                                    <th style="width:11%;"><strong>HSN Code</strong></th>
+                                    <th style="width:13%;" class="text-end"><strong>Quantity</strong></th>
+                                    <th style="width:11%;" class="text-end"><strong>Unit Price</strong></th>
+                                    <th style="width:11%;" class="text-end"><strong>Taxes</strong></th>
+                                    <th style="width:16%;" class="text-end"><strong>Amount</strong></th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -136,8 +137,8 @@
                                                 <span t-esc="line.product_uom_id.name"/>
                                             </td>
                                             <td class="text-end" t-att-style="row_bg"><span t-out="line.price_unit" t-options='{"widget": "float", "precision": 2}'/></td>
-                                            <td class="text-end" t-att-style="row_bg"><span t-esc="', '.join(line.tax_ids.mapped(lambda t: t.invoice_label or t.name))"/></td>
-                                            <td class="text-end" t-att-style="row_bg"><span t-field="line.price_subtotal" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/></td>
+                                            <td class="text-end" t-att-style="(row_bg or '') + 'white-space:nowrap;'"><span t-esc="', '.join(line.tax_ids.mapped(lambda t: t.invoice_label or t.name))"/></td>
+                                            <td class="text-end" t-att-style="(row_bg or '') + 'white-space:nowrap;'"><span t-field="line.price_subtotal" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/></td>
                                         </tr>
                                     </t>
                                     <tr t-if="line.display_type == 'line_section'" class="fw-bold"><td colspan="99"><span t-field="line.name"/></td></tr>

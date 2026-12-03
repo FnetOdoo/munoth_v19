@@ -249,7 +249,7 @@
                         </div>
                         <div t-if="o.date_order" class="col-3 bm-2">
                             <strong style="color:black;">Order Date:</strong>
-                            <p style="color:#636363;" t-field="o.date_order" class="m-0"/>
+                            <p style="color:#636363;" t-field="o.date_order" t-options="{&quot;widget&quot;: &quot;date&quot;}" class="m-0"/>
                         </div>
                     </div>
                     <table style="border-top:1px solid #636363;" class="table table-borderless">

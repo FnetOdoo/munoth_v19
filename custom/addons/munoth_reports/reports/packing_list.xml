@@ -52,7 +52,7 @@
                                     <p/>
                                 </div>
                                 <div style="width:40%;height:100px;float:right;border-right:1px solid black;border-top:1px solid black;">
-                                    <strong>Invoice Date :</strong><span t-field="o.invoice_date"/>
+                                    <strong>Invoice Date :</strong><span t-field="o.invoice_date" t-options="{&quot;widget&quot;: &quot;date&quot;}"/>
                                     <p/>
                                     <br/>
                                     <strong>Invoice No:</strong><span t-field="o.invoice_no"/>

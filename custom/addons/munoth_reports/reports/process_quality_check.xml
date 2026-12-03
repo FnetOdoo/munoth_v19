@@ -43,7 +43,7 @@
                                     <td style="width:20%;border:1px solid black;">
                                         <t>Doc No.:<span style="font-weight:bold;" t-field="o.no_doc"/></t><br/>
                                         <t>Rev No:<span style="font-weight:bold;" t-field="o.revision_no"/></t><br/>
-                                        <t>Rev Date:<span style="font-weight:bold;" t-field="o.revision_date"/></t>
+                                        <t>Rev Date:<span style="font-weight:bold;" t-field="o.revision_date" t-options="{&quot;widget&quot;: &quot;date&quot;}"/></t>
                                     </td>
                                 </tr>
                             </table>
@@ -56,7 +56,7 @@
                                         <td style="border: 1px solid black;width:5px;"><span style="font-weight:bold;">Time :</span></td>
                                         <td style="border: 1px solid black;width:5px;"><span t-field="o.quality_time_start"/> to <span t-field="o.quality_time_end"/></td>
                                         <td style="border: 1px solid black;width:5px;"><span style="font-weight:bold;">Date :</span></td>
-                                        <td style="border: 1px solid black;width:5px;"><span t-field="o.process_date"/></td>
+                                        <td style="border: 1px solid black;width:5px;"><span t-field="o.process_date" t-options="{&quot;widget&quot;: &quot;date&quot;}"/></td>
                                         <td style="border: 1px solid black;width:5px;"><span style="font-weight:bold;">Part Number :</span></td>
                                         <td style="border: 1px solid black;width:5px;"><span t-field="o.part_no"/></td>
                                         <td style="border: 1px solid black;width:10px;"><span style="font-weight:bold;">Part description:</span></td>

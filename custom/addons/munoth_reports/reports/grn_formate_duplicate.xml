@@ -82,7 +82,7 @@
                                         <p/>
                                         <strong> Security Sl no :</strong><span/>
                                         <p/>
-                                        <strong> Invoice Date:</strong><span t-field="docs.sale_id.invoice_ids.invoice_date"/>
+                                        <strong> Invoice Date:</strong><span t-field="docs.sale_id.invoice_ids.invoice_date" t-options="{&quot;widget&quot;: &quot;date&quot;}"/>
                                         <p/>
                                         <strong>Invoice No:</strong><span t-field="docs.sale_id.invoice_ids.name"/>
                                         <p/>

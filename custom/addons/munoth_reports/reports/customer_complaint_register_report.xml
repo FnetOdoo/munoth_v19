@@ -86,7 +86,7 @@
                                 <tr>
                                     <td style="width: 125px;padding-left: 5px;">Call Date</td>
                                     <td style="width: 5px;">:</td>
-                                    <td style="width: calc(100% - 130px);"><span t-field="doc.call_date"/></td>
+                                    <td style="width: calc(100% - 130px);"><span t-field="doc.call_date" t-options="{&quot;widget&quot;: &quot;date&quot;}"/></td>
                                 </tr>
                                 <tr>
                                     <td style="width: 125px;padding-left: 5px;">Received On</td>

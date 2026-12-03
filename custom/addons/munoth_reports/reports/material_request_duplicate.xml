@@ -53,7 +53,7 @@
                                     <p/>
                                 </div>
                                 <div style="width:35%;height:200px;float:right;padding-right:10px;">
-                                    <strong>Issue Date:</strong><span t-field="o.date_issued"/>
+                                    <strong>Issue Date:</strong><span t-field="o.date_issued" t-options="{&quot;widget&quot;: &quot;date&quot;}"/>
                                     <p/>
                                 </div>
                                 <table style="width:100%;border-right:1px solid black;border-bottom:1px solid black;border-top:1px solid black;border-left:1px solid black;page-break-before: avoid;height:500px;" cellspacing="0">

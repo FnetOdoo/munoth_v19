@@ -156,7 +156,7 @@
                                             <span t-field="order_line.name"/>
                                         </td>
                                         <td class="text-center" t-att-style="row_bg">
-                                            <span t-field="order_line.date_planned"/>
+                                            <span t-field="order_line.date_planned" t-options="{&quot;widget&quot;: &quot;date&quot;}"/>
                                         </td>
                                         <td class="text-right" t-att-style="row_bg">
                                             <span t-field="order_line.product_qty"/>

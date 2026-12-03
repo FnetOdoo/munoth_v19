@@ -100,7 +100,7 @@
                             </div>
                             <div class="col-3">
                                 <strong>Buyer's PO Date:</strong>
-                                <p class="m-0" style="color:#636363;" t-field="o.buyer_date"/>
+                                <p class="m-0" style="color:#636363;" t-field="o.buyer_date" t-options="{&quot;widget&quot;: &quot;date&quot;}"/>
                             </div>
                             <div class="col-3">
                                 <strong>Place of Supply:</strong>
@@ -108,7 +108,7 @@
                             </div>
                             <div class="col-3">
                                 <strong>Tax Invoice Date:</strong>
-                                <p class="m-0" style="color:#636363;" t-field="o.invoice_date"/>
+                                <p class="m-0" style="color:#636363;" t-field="o.invoice_date" t-options="{&quot;widget&quot;: &quot;date&quot;}"/>
                             </div>
                         </div>
                         <!-- Lines (PO style) -->

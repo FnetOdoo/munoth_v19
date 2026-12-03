@@ -42,7 +42,7 @@
                                     <td style="padding: 5px; width:20%;border:1px solid black; vertical-align: center;">
                                         <t>Doc No:<span style="font-weight:bold;" t-field="o.rev_doc_number"/></t><br/>
                                         <t>Rev No:<span style="font-weight:bold;" t-field="o.rev_number"/></t><br/>
-                                        <t t-if="o.type in ['outgoing']">Effect Date:<span style="font-weight:bold;" t-field="o.rev_date"/></t>
+                                        <t t-if="o.type in ['outgoing']">Effect Date:<span style="font-weight:bold;" t-field="o.rev_date" t-options="{&quot;widget&quot;: &quot;date&quot;}"/></t>
                                     </td>
                                 </tr>
                             </table>

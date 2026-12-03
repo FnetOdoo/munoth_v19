@@ -116,11 +116,10 @@
                             <thead>
                                 <tr style="white-space:nowrap;">
                                     <th style="width:6%;"><strong>S.No</strong></th>
-                                    <th style="width:29%;"><strong>Description</strong></th>
+                                    <th style="width:40%;"><strong>Description</strong></th>
                                     <th style="width:11%;"><strong>HSN Code</strong></th>
                                     <th style="width:16%;" class="text-end"><strong>Quantity</strong></th>
                                     <th style="width:11%;" class="text-end"><strong>Unit Price</strong></th>
-                                    <th style="width:11%;" class="text-end"><strong>Taxes</strong></th>
                                     <th style="width:16%;" class="text-end"><strong>Amount</strong></th>
                                 </tr>
                             </thead>
@@ -139,7 +138,6 @@
                                                 <span t-esc="line.product_uom_id.name"/>
                                             </td>
                                             <td class="text-end" t-att-style="row_bg"><span t-out="line.price_unit" t-options='{"widget": "float", "precision": 2}'/></td>
-                                            <td class="text-end" t-att-style="(row_bg or '') + 'white-space:nowrap;'"><span t-esc="', '.join(line.tax_ids.mapped(lambda t: t.invoice_label or t.name))"/></td>
                                             <td class="text-end" t-att-style="(row_bg or '') + 'white-space:nowrap;'"><span t-field="line.price_subtotal" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/></td>
                                         </tr>
                                     </t>
@@ -158,7 +156,7 @@
                                     </tr>
                                     <t t-foreach="(o.tax_totals or {}).get('subtotals', [])" t-as="subtotal">
                                         <tr t-foreach="subtotal['tax_groups']" t-as="tax_group">
-                                            <td><strong t-esc="tax_group['group_name']"/></td>
+                                            <td><t t-set="all_tx" t-value="o.invoice_line_ids.tax_ids.filtered(lambda t: t.amount_type != 'group') | o.invoice_line_ids.tax_ids.children_tax_ids"/><t t-set="rates" t-value="sorted(set(all_tx.filtered(lambda t: t.tax_group_id.id == tax_group.get('id')).mapped(lambda t: abs(t.amount))))"/><strong t-esc="tax_group['group_name']"/><span t-if="rates" style="margin-left:6px;" t-esc="', '.join(('%g' % r) + '%' for r in rates)"/></td>
                                             <td class="text-end"><span t-esc="tax_group['tax_amount_currency']" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/></td>
                                         </tr>
                                     </t>

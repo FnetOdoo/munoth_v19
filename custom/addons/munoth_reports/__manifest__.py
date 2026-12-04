@@ -13,13 +13,14 @@
     # - account_accountant merged into account (v17+)
     # - hr_payroll_community merged into hr_payroll (v17+)
     # - sale_expected_delivery removed / merged into sale (v17+)
-    'depends': ['base','sale','account','web','purchase','sales_subscription','apex_einvoice', 'hr', 'hr_payroll_community','fnet_mrp', 'stock','hr_expense', 'mrp_material_request'],
+    'depends': ['base','sale','account','web','purchase','sales_subscription','apex_einvoice', 'hr', 'hr_payroll_community','fnet_mrp', 'stock','hr_expense', 'mrp_material_request', 'account_reports'],
     'data': [
         'data/data.xml',
         'security/ir.model.access.csv',
         'views/sale_order_inherit.xml',
         'views/favicon.xml',
         'views/product_sale_description.xml',
+        'views/journal_dashboard_new_entry.xml',
         'reports/sales_invoice.xml',
         'reports/sales_invoice_templates.xml',
         'reports/expenses_claim_form.xml',

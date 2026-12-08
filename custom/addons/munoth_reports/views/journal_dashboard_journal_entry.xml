@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Opens a new journal entry form (move_type entry); the journal comes from the button context -->
+    <record id="action_journal_entry_new" model="ir.actions.act_window">
+        <field name="name">Journal Entry</field>
+        <field name="res_model">account.move</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="account.view_move_form"/>
+        <field name="target">current</field>
+        <field name="context">{'default_move_type': 'entry', 'view_no_maturity': True}</field>
+    </record>
+
+    <!-- "Journal Entry" button on every journal card of the Accounting dashboard (as in Odoo 15) -->
+    <record id="journal_dashboard_journal_entry_button" model="ir.ui.view">
+        <field name="name">account.journal.dashboard.journal.entry.button</field>
+        <field name="model">account.journal</field>
+        <field name="inherit_id" ref="account.account_journal_dashboard_kanban_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//t[@t-name='card']/t[@t-call='JournalTop']" position="after">
+                <div t-if="journal_type != 'general' or dashboard.is_account_return_journal" class="mt-2" groups="account.group_account_user">
+                    <button type="action" name="munoth_reports.action_journal_entry_new" class="btn btn-secondary btn-sm"
+                            context="{'default_journal_id': id, 'default_move_type': 'entry', 'view_no_maturity': True}">Journal Entry</button>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

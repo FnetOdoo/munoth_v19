@@ -26,8 +26,10 @@ class AccountMove(models.Model):
         'account.journal',
         string='Journal',
         required=True,
-        readonly=True,
-        states={'draft': [('readonly', False)]},
+        # v15 used readonly=True + states={'draft': ...}; 'states' no longer exists in Odoo 17+,
+        # so readonly=True made the journal always readonly: create() then dropped the chosen
+        # journal (e.g. Cash - HO) and fell back to Miscellaneous Operations.
+        readonly=False,
         domain="[('company_id', '=', company_id)]",
         default=_get_journal,
     )

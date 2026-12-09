@@ -156,7 +156,7 @@
                                     </tr>
                                     <t t-foreach="(o.tax_totals or {}).get('subtotals', [])" t-as="subtotal">
                                         <tr t-foreach="subtotal['tax_groups']" t-as="tax_group">
-                                            <td><t t-set="all_tx" t-value="o.invoice_line_ids.tax_ids.filtered(lambda t: t.amount_type != 'group') | o.invoice_line_ids.tax_ids.children_tax_ids"/><t t-set="rates" t-value="sorted(set(all_tx.filtered(lambda t: t.tax_group_id.id == tax_group.get('id')).mapped(lambda t: (t.invoice_label or '').strip() if (t.invoice_label or '').strip().endswith('%') else ('%g' % abs(t.amount)) + '%')))"/><strong t-esc="tax_group['group_name']"/><span t-if="rates" style="margin-left:6px;" t-esc="', '.join(rates)"/></td>
+                                            <td><t t-set="all_tx" t-value="o.invoice_line_ids.tax_ids.filtered(lambda t: t.amount_type != 'group') | o.invoice_line_ids.tax_ids.children_tax_ids"/><t t-set="rates" t-value="sorted(set(all_tx.filtered(lambda t: t.tax_group_id.id == tax_group.get('id')).mapped(lambda t: (t.invoice_label or '').strip() or ('%g' % abs(t.amount)) + '%')))"/><strong t-esc="tax_group['group_name']"/><span t-if="rates" style="margin-left:6px;" t-esc="', '.join(rates)"/></td>
                                             <td class="text-end"><span t-esc="tax_group['tax_amount_currency']" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/></td>
                                         </tr>
                                     </t>

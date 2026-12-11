@@ -34,8 +34,18 @@ def _clean_vals(Log, rec, api_name):
             else:
                 _logger.warning("%s: ignored unknown key %r", api_name, key)
                 continue
-        if fields_[name].type in ('float', 'integer', 'monetary') and value in ('', None):
-            continue
+        if isinstance(value, str):
+            value = value.strip()
+        ftype = fields_[name].type
+        if ftype in ('float', 'integer', 'monetary'):
+            if value in ('', None):
+                continue
+            try:
+                value = float(value) if ftype != 'integer' else int(float(value))
+            except (TypeError, ValueError):
+                # non-numeric text in a number field: keep the rest of the record
+                _logger.warning("%s: field %r got non-numeric value %r, skipped", api_name, name, value)
+                continue
         vals[name] = value
     return vals
 

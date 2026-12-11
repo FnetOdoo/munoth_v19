@@ -223,12 +223,23 @@ class AssemblyMachineLog(models.Model):
     vsn                         = fields.Char(string="VSN")
 
     # ── Tab / Film Resistance
+    tab_alum_film_test_voltage  = fields.Float(string="Tab-Al Film Test Voltage (V)")
+    tab_alum_film_test_time     = fields.Float(string="Tab-Al Film Test Time (s)")
     tab_alum_film_resistance    = fields.Float(string="Tab Aluminum Film Resistance (MΩ)")
     tab_alum_film_pass_ng       = fields.Char(string="Tab Aluminum Film Resistance Pass/NG")
     alum_film_station           = fields.Char(string="Aluminum Foil Resistance Measurement Station Number")
+    tab_test_voltage            = fields.Float(string="Tab Test Voltage (V)")
+    tab_test_time               = fields.Float(string="Tab Test Time (s)")
     tab_resistance              = fields.Float(string="Tab Resistance (MΩ)")
     tab_resistance_pass_ng      = fields.Char(string="Tab Resistance Pass/NG")
     tab_resistance_station      = fields.Char(string="Tab Resistance Measurement Station Number")
+
+    ccd_pass_ng                 = fields.Char(string="CCD Inspection Pass/NG")
+
+    # ── Hot Press
+    hot_press_upper_temp        = fields.Float(string="Hot Press Upper Temperature (℃)")
+    hot_press_lower_temp        = fields.Float(string="Hot Press Lower Temperature (℃)")
+    hot_press_time              = fields.Float(string="Hot Press Time (s)")
 
     # ── Top Seal
     top_seal_upper_temp         = fields.Float(string="Upper Top Seal Temperature (℃)")
@@ -237,9 +248,12 @@ class AssemblyMachineLog(models.Model):
     top_seal_time               = fields.Float(string="Top Seal Time (s)")
 
     # ── Corner Seal
-    corner_seal_upper_temp      = fields.Float(string="Upper Corner Sealing Temperature (℃)")
-    corner_seal_lower_temp      = fields.Float(string="Lower Corner Sealing Temperature (℃)")
-    corner_seal_time            = fields.Float(string="Corner Sealing Time (s)")
+    corner_seal_upper_temp      = fields.Float(string="#1 Upper Corner Sealing Temperature (℃)")
+    corner_seal_lower_temp      = fields.Float(string="#1 Lower Corner Sealing Temperature (℃)")
+    corner_seal_time            = fields.Float(string="#1 Corner Sealing Time (s)")
+    corner_seal2_upper_temp     = fields.Float(string="#2 Upper Corner Sealing Temperature (℃)")
+    corner_seal2_lower_temp     = fields.Float(string="#2 Lower Corner Sealing Temperature (℃)")
+    corner_seal2_time           = fields.Float(string="#2 Corner Sealing Time (s)")
 
     # ── Side Seal
     side_seal_upper_temp        = fields.Float(string="Upper Side Sealing Temperature (℃)")
@@ -250,9 +264,11 @@ class AssemblyMachineLog(models.Model):
     # ── Work Info
     work_order                  = fields.Char(string="Work Order")
     alum_plastic_film_lot       = fields.Char(string="Aluminum Plastic Film Lot Number")
+    fixture_number              = fields.Char(string="Fixture Number")
     shift                       = fields.Char(string="Shift")
     equipment_number            = fields.Char(string="Equipment Number")
     operator                    = fields.Char(string="Operator")
+    packaging_end_time          = fields.Char(string="Packaging Process End Time")
 
     # ── Result
     overall_judgment_result     = fields.Char(string="Overall Judgment Result")

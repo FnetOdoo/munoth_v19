@@ -300,10 +300,25 @@ class AssemblyMachineAPI(http.Controller):
         print("\n======================= AssemblyMachineAPI Called =======================")
         data = json.loads(request.httprequest.data)
         if data:
-            records = data.get('data', [])
+            Log = request.env['assembly.machine.log'].sudo()
+            valid = set(Log._fields)
+            records = data if isinstance(data, list) else data.get('data', [])
+            created = skipped = 0
             for rec in records:
-                request.env['assembly.machine.log'].sudo().create(rec)
-            print("All assembly records created.")
+                vals = {k: v for k, v in rec.items() if k in valid and v not in (None, '')}
+                unknown = set(rec) - valid
+                if unknown:
+                    _logger.warning("AssemblyMachineAPI: ignored unknown keys %s", sorted(unknown))
+                # machine re-sends the same cell; skip exact duplicates
+                if vals.get('battery_serial_number') and Log.search_count([
+                        ('battery_serial_number', '=', vals['battery_serial_number']),
+                        ('packaging_end_time', '=', vals.get('packaging_end_time') or False)]):
+                    skipped += 1
+                    continue
+                Log.create(vals)
+                created += 1
+            print(f"Assembly records created: {created}, duplicates skipped: {skipped}")
+            return {'status': 'success', 'created': created, 'skipped': skipped}
         else:
             print("No data found in request.")
 

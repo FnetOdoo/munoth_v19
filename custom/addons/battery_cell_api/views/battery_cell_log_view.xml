@@ -958,4 +958,140 @@
               parent="menu_battery_cell_root" action="action_ocv_mes_log"
               sequence="10" groups="base.group_no_one"/>
 
+
+    <!-- Assembly Cell (pouch cell packaging / sealing machine, e.g. AH002) -->
+    <record id="view_assembly_machine_log_tree" model="ir.ui.view">
+        <field name="name">assembly.machine.log.list</field>
+        <field name="model">assembly.machine.log</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="overall_judgment_result == 'NG'">
+                <field name="serial_number"/>
+                <field name="creation_time"/>
+                <field name="model"/>
+                <field name="battery_serial_number"/>
+                <field name="vsn"/>
+                <field name="tab_alum_film_resistance"/>
+                <field name="tab_alum_film_pass_ng"/>
+                <field name="tab_resistance"/>
+                <field name="tab_resistance_pass_ng"/>
+                <field name="ccd_pass_ng"/>
+                <field name="hot_press_upper_temp" optional="hide"/>
+                <field name="hot_press_lower_temp" optional="hide"/>
+                <field name="top_seal_upper_temp" optional="hide"/>
+                <field name="top_seal_lower_temp" optional="hide"/>
+                <field name="top_seal_pressure" optional="hide"/>
+                <field name="side_seal_upper_temp" optional="hide"/>
+                <field name="side_seal_lower_temp" optional="hide"/>
+                <field name="side_seal_pressure" optional="hide"/>
+                <field name="alum_plastic_film_lot" optional="hide"/>
+                <field name="shift"/>
+                <field name="equipment_number"/>
+                <field name="packaging_end_time"/>
+                <field name="overall_judgment_result"/>
+                <field name="ng_description"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_assembly_machine_log_form" model="ir.ui.view">
+        <field name="name">assembly.machine.log.form</field>
+        <field name="model">assembly.machine.log</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group string="Identity">
+                            <field name="serial_number"/>
+                            <field name="creation_time"/>
+                            <field name="model"/>
+                            <field name="battery_serial_number"/>
+                            <field name="battery_serial_pass_ng"/>
+                            <field name="vsn"/>
+                        </group>
+                        <group string="Result">
+                            <field name="ccd_pass_ng"/>
+                            <field name="overall_judgment_result"/>
+                            <field name="ng_description"/>
+                            <field name="packaging_end_time"/>
+                        </group>
+                        <group string="Tab - Aluminium Film Resistance">
+                            <field name="tab_alum_film_test_voltage"/>
+                            <field name="tab_alum_film_test_time"/>
+                            <field name="tab_alum_film_resistance"/>
+                            <field name="tab_alum_film_pass_ng"/>
+                            <field name="alum_film_station"/>
+                        </group>
+                        <group string="Tab Resistance">
+                            <field name="tab_test_voltage"/>
+                            <field name="tab_test_time"/>
+                            <field name="tab_resistance"/>
+                            <field name="tab_resistance_pass_ng"/>
+                            <field name="tab_resistance_station"/>
+                        </group>
+                        <group string="Hot Press">
+                            <field name="hot_press_upper_temp"/>
+                            <field name="hot_press_lower_temp"/>
+                            <field name="hot_press_time"/>
+                        </group>
+                        <group string="Top Seal">
+                            <field name="top_seal_upper_temp"/>
+                            <field name="top_seal_lower_temp"/>
+                            <field name="top_seal_pressure"/>
+                            <field name="top_seal_time"/>
+                        </group>
+                        <group string="Side Seal">
+                            <field name="side_seal_upper_temp"/>
+                            <field name="side_seal_lower_temp"/>
+                            <field name="side_seal_pressure"/>
+                            <field name="side_seal_time"/>
+                        </group>
+                        <group string="Corner Seal">
+                            <field name="corner_seal_upper_temp"/>
+                            <field name="corner_seal_lower_temp"/>
+                            <field name="corner_seal_time"/>
+                            <field name="corner_seal2_upper_temp"/>
+                            <field name="corner_seal2_lower_temp"/>
+                            <field name="corner_seal2_time"/>
+                        </group>
+                        <group string="Work Info">
+                            <field name="work_order"/>
+                            <field name="alum_plastic_film_lot"/>
+                            <field name="fixture_number"/>
+                            <field name="shift"/>
+                            <field name="equipment_number"/>
+                            <field name="operator"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_assembly_machine_log_search" model="ir.ui.view">
+        <field name="name">assembly.machine.log.search</field>
+        <field name="model">assembly.machine.log</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="battery_serial_number"/>
+                <field name="vsn"/>
+                <field name="equipment_number"/>
+                <field name="alum_plastic_film_lot"/>
+                <filter name="ng" string="NG" domain="[('overall_judgment_result', '=', 'NG')]"/>
+                <filter name="ok" string="OK" domain="[('overall_judgment_result', '=', 'OK')]"/>
+                <group>
+                    <filter name="group_equipment" string="Equipment" context="{'group_by': 'equipment_number'}"/>
+                    <filter name="group_result" string="Result" context="{'group_by': 'overall_judgment_result'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_assembly_machine_log" model="ir.actions.act_window">
+        <field name="name">Assembly Cell</field>
+        <field name="res_model">assembly.machine.log</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_assembly_machine_log" name="Assembly Cell"
+              parent="menu_battery_cell_root" action="action_assembly_machine_log"
+              sequence="11" groups="base.group_no_one"/>
 </odoo>

@@ -16,6 +16,30 @@ from datetime import date, time, datetime
 
 _logger = logging.getLogger(__name__)
 
+def _clean_vals(Log, rec, api_name):
+    """Map incoming keys to model fields; tolerate whitespace/newlines and
+    garbled keys from the machine (e.g. 'injection_cavity_pressure_ti\\n...\\nme'),
+    and drop unknown keys instead of failing the whole request."""
+    fields_ = {n: f for n, f in Log._fields.items()
+               if n not in models.MAGIC_COLUMNS and n != 'display_name'}
+    vals = {}
+    for key, value in rec.items():
+        name = re.sub(r'\s+', '', str(key))
+        if name not in fields_:
+            # garbled key: take the longest real field name it ends with
+            match = max((f for f in fields_ if name.endswith(f)), key=len, default=None)
+            if match:
+                _logger.warning("%s: key %r mapped to %r", api_name, key, match)
+                name = match
+            else:
+                _logger.warning("%s: ignored unknown key %r", api_name, key)
+                continue
+        if fields_[name].type in ('float', 'integer', 'monetary') and value in ('', None):
+            continue
+        vals[name] = value
+    return vals
+
+
 class BatteryCellAPI(http.Controller):
 
     @http.route('/update_battery_cell', type='json', auth='public', methods=['POST'], csrf=False)
@@ -48,10 +72,15 @@ class InjectionCellAPI(http.Controller):
             print("Parsed Injection Data List:", injection_data_list)
 
             if injection_data_list:
+                Log = request.env['injection.cell.log'].sudo()
+                created = 0
                 for injection_data in injection_data_list:
-                    print("Creating Record:", injection_data)
-                    request.env['injection.cell.log'].sudo().create(injection_data)
+                    vals = _clean_vals(Log, injection_data, 'InjectionCellAPI')
+                    print("Creating Record:", vals)
+                    Log.create(vals)
+                    created += 1
                 print("All records successfully created.")
+                return {'status': 'success', 'created': created}
             else:
                 print("'data' key is present but list is empty.")
         else:

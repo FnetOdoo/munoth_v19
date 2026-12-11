@@ -1094,4 +1094,412 @@
     <menuitem id="menu_assembly_machine_log" name="Assembly Cell"
               parent="menu_battery_cell_root" action="action_assembly_machine_log"
               sequence="11" groups="base.group_no_one"/>
+
+    <!-- Degas Machine -->
+    <record id="view_degas_machine_log_tree" model="ir.ui.view">
+        <field name="name">degas.machine.log.list</field>
+        <field name="model">degas.machine.log</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="overall_judgment_result == 'NG'">
+                <field name="serial_number"/>
+                <field name="creation_time"/>
+                <field name="model"/>
+                <field name="battery_serial_number"/>
+                <field name="scan_pass_ng"/>
+                <field name="scan_workstation_number"/>
+                <field name="edge_resistance"/>
+                <field name="edge_resistance_pass_ng"/>
+                <field name="voltage"/>
+                <field name="edge_resistance_station"/>
+                <field name="edge_voltage" optional="hide"/>
+                <field name="edge_voltage_pass_ng" optional="hide"/>
+                <field name="edge_voltage_station" optional="hide"/>
+                <field name="battery_weight" optional="hide"/>
+                <field name="battery_weight_pass_ng" optional="hide"/>
+                <field name="weighing_station" optional="hide"/>
+                <field name="liquid_retention" optional="hide"/>
+                <field name="liquid_retention_pass_ng" optional="hide"/>
+                <field name="sealing_cavity_number" optional="hide"/>
+                <field name="upper_sealing_temp" optional="hide"/>
+                <field name="lower_sealing_temp" optional="hide"/>
+                <field name="clamp_pressure" optional="hide"/>
+                <field name="sealing_pressure" optional="hide"/>
+                <field name="sealing_time" optional="hide"/>
+                <field name="sealing_vacuum" optional="hide"/>
+                <field name="vacuum_sealing_time" optional="hide"/>
+                <field name="upper_fine_seal_temp" optional="hide"/>
+                <field name="lower_fine_seal_temp" optional="hide"/>
+                <field name="fine_sealing_time" optional="hide"/>
+                <field name="fine_sealing_pressure" optional="hide"/>
+                <field name="fine_sealing_station" optional="hide"/>
+                <field name="front_fold_upper_temp" optional="hide"/>
+                <field name="front_fold_lower_temp" optional="hide"/>
+                <field name="front_fold_time" optional="hide"/>
+                <field name="front_fold_station" optional="hide"/>
+                <field name="back_fold_upper_temp" optional="hide"/>
+                <field name="back_fold_lower_temp" optional="hide"/>
+                <field name="back_fold_time" optional="hide"/>
+                <field name="back_fold_station" optional="hide"/>
+                <field name="work_order" optional="hide"/>
+                <field name="shift" optional="hide"/>
+                <field name="equipment_number" optional="hide"/>
+                <field name="operator" optional="hide"/>
+                <field name="overall_judgment_result" optional="hide"/>
+                <field name="ng_description" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_degas_machine_log_form" model="ir.ui.view">
+        <field name="name">degas.machine.log.form</field>
+        <field name="model">degas.machine.log</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group string="Identity">
+                            <field name="serial_number"/>
+                            <field name="creation_time"/>
+                            <field name="model"/>
+                            <field name="battery_serial_number"/>
+                            <field name="scan_pass_ng"/>
+                            <field name="scan_workstation_number"/>
+                        </group>
+                        <group string="Edge Resistance / Voltage">
+                            <field name="edge_resistance"/>
+                            <field name="edge_resistance_pass_ng"/>
+                            <field name="voltage"/>
+                            <field name="edge_resistance_station"/>
+                            <field name="edge_voltage"/>
+                            <field name="edge_voltage_pass_ng"/>
+                            <field name="edge_voltage_station"/>
+                        </group>
+                        <group string="Weight / Liquid">
+                            <field name="battery_weight"/>
+                            <field name="battery_weight_pass_ng"/>
+                            <field name="weighing_station"/>
+                            <field name="liquid_retention"/>
+                            <field name="liquid_retention_pass_ng"/>
+                        </group>
+                        <group string="Sealing">
+                            <field name="sealing_cavity_number"/>
+                            <field name="upper_sealing_temp"/>
+                            <field name="lower_sealing_temp"/>
+                            <field name="clamp_pressure"/>
+                            <field name="sealing_pressure"/>
+                            <field name="sealing_time"/>
+                            <field name="sealing_vacuum"/>
+                            <field name="vacuum_sealing_time"/>
+                        </group>
+                        <group string="Fine Sealing">
+                            <field name="upper_fine_seal_temp"/>
+                            <field name="lower_fine_seal_temp"/>
+                            <field name="fine_sealing_time"/>
+                            <field name="fine_sealing_pressure"/>
+                            <field name="fine_sealing_station"/>
+                        </group>
+                        <group string="Front Fold">
+                            <field name="front_fold_upper_temp"/>
+                            <field name="front_fold_lower_temp"/>
+                            <field name="front_fold_time"/>
+                            <field name="front_fold_station"/>
+                        </group>
+                        <group string="Back Fold">
+                            <field name="back_fold_upper_temp"/>
+                            <field name="back_fold_lower_temp"/>
+                            <field name="back_fold_time"/>
+                            <field name="back_fold_station"/>
+                        </group>
+                        <group string="Work Info">
+                            <field name="work_order"/>
+                            <field name="shift"/>
+                            <field name="equipment_number"/>
+                            <field name="operator"/>
+                        </group>
+                        <group string="Result">
+                            <field name="overall_judgment_result"/>
+                            <field name="ng_description"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_degas_machine_log_search" model="ir.ui.view">
+        <field name="name">degas.machine.log.search</field>
+        <field name="model">degas.machine.log</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="battery_serial_number"/>
+                <field name="overall_judgment_result"/>
+                <field name="equipment_number"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_degas_machine_log" model="ir.actions.act_window">
+        <field name="name">Degas Machine</field>
+        <field name="res_model">degas.machine.log</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_degas_machine_log" name="Degas Machine"
+              parent="menu_battery_cell_root" action="action_degas_machine_log"
+              sequence="12" groups="base.group_no_one"/>
+
+    <!-- OCV Machine -->
+    <record id="view_ocv_machine_log_tree" model="ir.ui.view">
+        <field name="name">ocv.machine.log.list</field>
+        <field name="model">ocv.machine.log</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="software"/>
+                <field name="employee_no"/>
+                <field name="current_time"/>
+                <field name="equipment_code"/>
+                <field name="container"/>
+                <field name="slot_id"/>
+                <field name="serial_no"/>
+                <field name="pass_flag"/>
+                <field name="ocv_value"/>
+                <field name="ocv_upper"/>
+                <field name="ocv_lower" optional="hide"/>
+                <field name="ocv_result" optional="hide"/>
+                <field name="ocv_defect_code" optional="hide"/>
+                <field name="ir_value" optional="hide"/>
+                <field name="ir_upper" optional="hide"/>
+                <field name="ir_lower" optional="hide"/>
+                <field name="ir_result" optional="hide"/>
+                <field name="ir_defect_code" optional="hide"/>
+                <field name="temp1_value" optional="hide"/>
+                <field name="temp1_upper" optional="hide"/>
+                <field name="temp1_lower" optional="hide"/>
+                <field name="temp1_result" optional="hide"/>
+                <field name="temp1_defect_code" optional="hide"/>
+                <field name="temp2_value" optional="hide"/>
+                <field name="temp2_upper" optional="hide"/>
+                <field name="temp2_lower" optional="hide"/>
+                <field name="temp2_result" optional="hide"/>
+                <field name="temp2_defect_code" optional="hide"/>
+                <field name="temp3_value" optional="hide"/>
+                <field name="temp3_upper" optional="hide"/>
+                <field name="temp3_lower" optional="hide"/>
+                <field name="temp3_result" optional="hide"/>
+                <field name="temp3_defect_code" optional="hide"/>
+                <field name="temp4_value" optional="hide"/>
+                <field name="temp4_upper" optional="hide"/>
+                <field name="temp4_lower" optional="hide"/>
+                <field name="temp4_result" optional="hide"/>
+                <field name="temp4_defect_code" optional="hide"/>
+                <field name="temp5_value" optional="hide"/>
+                <field name="temp5_upper" optional="hide"/>
+                <field name="temp5_lower" optional="hide"/>
+                <field name="temp5_result" optional="hide"/>
+                <field name="temp5_defect_code" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_ocv_machine_log_form" model="ir.ui.view">
+        <field name="name">ocv.machine.log.form</field>
+        <field name="model">ocv.machine.log</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group string="Session">
+                            <field name="software"/>
+                            <field name="employee_no"/>
+                            <field name="current_time"/>
+                        </group>
+                        <group string="Equipment / Cell">
+                            <field name="equipment_code"/>
+                            <field name="container"/>
+                            <field name="slot_id"/>
+                            <field name="serial_no"/>
+                            <field name="pass_flag"/>
+                        </group>
+                        <group string="Parameters">
+                            <field name="ocv_value"/>
+                            <field name="ocv_upper"/>
+                            <field name="ocv_lower"/>
+                            <field name="ocv_result"/>
+                            <field name="ocv_defect_code"/>
+                            <field name="ir_value"/>
+                            <field name="ir_upper"/>
+                            <field name="ir_lower"/>
+                            <field name="ir_result"/>
+                            <field name="ir_defect_code"/>
+                            <field name="temp1_value"/>
+                            <field name="temp1_upper"/>
+                            <field name="temp1_lower"/>
+                            <field name="temp1_result"/>
+                            <field name="temp1_defect_code"/>
+                            <field name="temp2_value"/>
+                            <field name="temp2_upper"/>
+                            <field name="temp2_lower"/>
+                            <field name="temp2_result"/>
+                            <field name="temp2_defect_code"/>
+                            <field name="temp3_value"/>
+                            <field name="temp3_upper"/>
+                            <field name="temp3_lower"/>
+                            <field name="temp3_result"/>
+                            <field name="temp3_defect_code"/>
+                            <field name="temp4_value"/>
+                            <field name="temp4_upper"/>
+                            <field name="temp4_lower"/>
+                            <field name="temp4_result"/>
+                            <field name="temp4_defect_code"/>
+                            <field name="temp5_value"/>
+                            <field name="temp5_upper"/>
+                            <field name="temp5_lower"/>
+                            <field name="temp5_result"/>
+                            <field name="temp5_defect_code"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_ocv_machine_log_search" model="ir.ui.view">
+        <field name="name">ocv.machine.log.search</field>
+        <field name="model">ocv.machine.log</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="serial_no"/>
+                <field name="equipment_code"/>
+                <field name="ocv_result"/>
+                <field name="ir_result"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_ocv_machine_log" model="ir.actions.act_window">
+        <field name="name">OCV Machine</field>
+        <field name="res_model">ocv.machine.log</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_ocv_machine_log" name="OCV Machine"
+              parent="menu_battery_cell_root" action="action_ocv_machine_log"
+              sequence="13" groups="base.group_no_one"/>
+
+    <!-- Slitting Machine -->
+    <record id="view_slitting_machine_log_tree" model="ir.ui.view">
+        <field name="name">slitting.machine.log.list</field>
+        <field name="model">slitting.machine.log</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="equipment_number"/>
+                <field name="process_code"/>
+                <field name="employee_id"/>
+                <field name="film_roll_number"/>
+                <field name="batch_code"/>
+                <field name="blade_set_number"/>
+                <field name="current_recipe"/>
+                <field name="equipment_status"/>
+                <field name="mes_status"/>
+                <field name="production_rate"/>
+                <field name="current_output" optional="hide"/>
+                <field name="unwind_tension" optional="hide"/>
+                <field name="tension_increase_up" optional="hide"/>
+                <field name="tension_reduce" optional="hide"/>
+                <field name="total_electrode_width" optional="hide"/>
+                <field name="extremity_width_1" optional="hide"/>
+                <field name="extremity_width_2" optional="hide"/>
+                <field name="extremity_width_3" optional="hide"/>
+                <field name="extremity_width_4" optional="hide"/>
+                <field name="extremity_width_5" optional="hide"/>
+                <field name="extremity_width_6" optional="hide"/>
+                <field name="material_zone_width_1" optional="hide"/>
+                <field name="material_zone_width_2" optional="hide"/>
+                <field name="material_zone_width_3" optional="hide"/>
+                <field name="material_zone_width_4" optional="hide"/>
+                <field name="material_zone_width_5" optional="hide"/>
+                <field name="material_zone_width_6" optional="hide"/>
+                <field name="material_zone_width_7" optional="hide"/>
+                <field name="material_zone_width_8" optional="hide"/>
+                <field name="fault_info_1" optional="hide"/>
+                <field name="fault_info_2" optional="hide"/>
+                <field name="fault_info_3" optional="hide"/>
+                <field name="fault_info_4" optional="hide"/>
+                <field name="fault_info_5" optional="hide"/>
+                <field name="fault_info_6" optional="hide"/>
+                <field name="fault_info_7" optional="hide"/>
+                <field name="fault_info_8" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_slitting_machine_log_form" model="ir.ui.view">
+        <field name="name">slitting.machine.log.form</field>
+        <field name="model">slitting.machine.log</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group string="Manual Entry">
+                            <field name="equipment_number"/>
+                            <field name="process_code"/>
+                            <field name="employee_id"/>
+                            <field name="film_roll_number"/>
+                            <field name="batch_code"/>
+                            <field name="blade_set_number"/>
+                        </group>
+                        <group string="Device Reading – General">
+                            <field name="current_recipe"/>
+                            <field name="equipment_status"/>
+                            <field name="mes_status"/>
+                            <field name="production_rate"/>
+                            <field name="current_output"/>
+                        </group>
+                        <group string="Device Reading – Tension">
+                            <field name="unwind_tension"/>
+                            <field name="tension_increase_up"/>
+                            <field name="tension_reduce"/>
+                        </group>
+                        <group string="Device Reading – Width">
+                            <field name="total_electrode_width"/>
+                            <field name="extremity_width_1"/>
+                            <field name="extremity_width_2"/>
+                            <field name="extremity_width_3"/>
+                            <field name="extremity_width_4"/>
+                            <field name="extremity_width_5"/>
+                            <field name="extremity_width_6"/>
+                            <field name="material_zone_width_1"/>
+                            <field name="material_zone_width_2"/>
+                            <field name="material_zone_width_3"/>
+                            <field name="material_zone_width_4"/>
+                            <field name="material_zone_width_5"/>
+                            <field name="material_zone_width_6"/>
+                            <field name="material_zone_width_7"/>
+                            <field name="material_zone_width_8"/>
+                        </group>
+                        <group string="Fault Information">
+                            <field name="fault_info_1"/>
+                            <field name="fault_info_2"/>
+                            <field name="fault_info_3"/>
+                            <field name="fault_info_4"/>
+                            <field name="fault_info_5"/>
+                            <field name="fault_info_6"/>
+                            <field name="fault_info_7"/>
+                            <field name="fault_info_8"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_slitting_machine_log_search" model="ir.ui.view">
+        <field name="name">slitting.machine.log.search</field>
+        <field name="model">slitting.machine.log</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="equipment_number"/>
+                <field name="film_roll_number"/>
+                <field name="batch_code"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_slitting_machine_log" model="ir.actions.act_window">
+        <field name="name">Slitting Machine</field>
+        <field name="res_model">slitting.machine.log</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_slitting_machine_log" name="Slitting Machine"
+              parent="menu_battery_cell_root" action="action_slitting_machine_log"
+              sequence="14" groups="base.group_no_one"/>
 </odoo>

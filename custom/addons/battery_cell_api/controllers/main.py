@@ -48,7 +48,7 @@ class BatteryCellAPI(http.Controller):
         if data:
             battery_data_list = data.get('data', [])
             for battery_data in battery_data_list:
-                request.env['battery.cell.log'].sudo().create(battery_data)
+                request.env['battery.cell.log'].sudo().create(_clean_vals(request.env['battery.cell.log'].sudo(), battery_data, 'battery.cell.log'))
             return request
         else:
             print("\n ---------------------Data Not Fount In BatteryCellAPI------------------------- \n")
@@ -316,7 +316,7 @@ class DegasMachineAPI(http.Controller):
         if data:
             records = data.get('data', [])
             for rec in records:
-                request.env['degas.machine.log'].sudo().create(rec)
+                request.env['degas.machine.log'].sudo().create(_clean_vals(request.env['degas.machine.log'].sudo(), rec, 'degas.machine.log'))
             print("All degas records created.")
         else:
             print("No data found in request.")
@@ -362,7 +362,7 @@ class OCVMachineAPI(http.Controller):
         if data:
             records = data.get('data', [])
             for rec in records:
-                request.env['ocv.machine.log'].sudo().create(rec)
+                request.env['ocv.machine.log'].sudo().create(_clean_vals(request.env['ocv.machine.log'].sudo(), rec, 'ocv.machine.log'))
             print("All OCV records created.")
         else:
             print("No data found in request.")
@@ -380,7 +380,7 @@ class SlittingMachineAPI(http.Controller):
             records = data.get('data', [])
             for rec in records:
                 print("Creating Record:", rec)
-                request.env['slitting.machine.log'].sudo().create(rec)
+                request.env['slitting.machine.log'].sudo().create(_clean_vals(request.env['slitting.machine.log'].sudo(), rec, 'slitting.machine.log'))
             print("All slitting records created.")
         else:
             print("No data found in request.")
@@ -398,7 +398,7 @@ class DryingOvenAPI(http.Controller):
             records = data.get('data', [])
             for rec in records:
                 print("Creating Record:", rec)
-                request.env['drying.oven.log'].sudo().create(rec)
+                request.env['drying.oven.log'].sudo().create(_clean_vals(request.env['drying.oven.log'].sudo(), rec, 'drying.oven.log'))
             print("All drying oven records created.")
         else:
             print("No data found in request.")
@@ -416,7 +416,7 @@ class WindingMachineAPI(http.Controller):
             records = data.get('data', [])
             for rec in records:
                 print("Creating Record:", rec)
-                request.env['winding.machine.log'].sudo().create(rec)
+                request.env['winding.machine.log'].sudo().create(_clean_vals(request.env['winding.machine.log'].sudo(), rec, 'winding.machine.log'))
             print("All winding machine records created.")
         else:
             print("No data found in request.")

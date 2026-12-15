@@ -82,7 +82,7 @@
 
     <menuitem id="menu_battery_cell_root" name="API Logs" sequence="1000"
               web_icon="battery_cell_api,static/description/icon.png" groups="base.group_no_one"/>
-    <menuitem id="menu_battery_cell_log" name="Battery Logs" parent="menu_battery_cell_root"
+    <menuitem id="menu_battery_cell_log" name="Battery Logs" active="False" parent="menu_battery_cell_root"
               action="action_battery_cell_log" sequence="1" groups="base.group_no_one"/>
 
     <record id="view_injection_cell_log_tree" model="ir.ui.view">
@@ -209,7 +209,7 @@
     </record>
 
 
-    <menuitem id="menu_injection_cell_log" name="Injection Logs"
+    <menuitem id="menu_injection_cell_log" name="Injection"
               parent="menu_battery_cell_root" action="action_injection_cell_log" sequence="1"
               groups="base.group_no_one"/>
 
@@ -298,7 +298,7 @@
         <field name="view_mode">list,form</field>
     </record>
 
-    <menuitem id="menu_cell_clamp_baking_log" name="Baking Logs"
+    <menuitem id="menu_cell_clamp_baking_log" name="Baking"
               parent="menu_battery_cell_root" action="action_cell_clamp_baking_log" sequence="2"
               groups="base.group_user"/>
     <!-- ═══════════════════════════════════════════════════════ -->
@@ -359,7 +359,7 @@
         <field name="res_model">drying.oven.log</field>
         <field name="view_mode">list,form</field>
     </record>
-    <menuitem id="menu_drying_oven_log" name="Drying Oven Logs"
+    <menuitem id="menu_drying_oven_log" name="Drying Oven"
               parent="menu_battery_cell_root" action="action_drying_oven_log"
               sequence="8" groups="base.group_no_one"/>
 
@@ -885,7 +885,7 @@
         <field name="res_model">winding.machine.log</field>
         <field name="view_mode">list,form</field>
     </record>
-    <menuitem id="menu_winding_machine_log" name="Winding Machine Logs"
+    <menuitem id="menu_winding_machine_log" name="Winding"
               parent="menu_battery_cell_root" action="action_winding_machine_log"
               sequence="9" groups="base.group_no_one"/>
     <!-- ═══════════════════════════════════════════════════════ -->
@@ -954,7 +954,7 @@
         <field name="res_model">ocv.mes.log</field>
         <field name="view_mode">list,form</field>
     </record>
-    <menuitem id="menu_ocv_mes_log" name="OCV MES Logs"
+    <menuitem id="menu_ocv_mes_log" name="OCV MES"
               parent="menu_battery_cell_root" action="action_ocv_mes_log"
               sequence="10" groups="base.group_no_one"/>
 
@@ -1091,7 +1091,7 @@
         <field name="res_model">assembly.machine.log</field>
         <field name="view_mode">list,form</field>
     </record>
-    <menuitem id="menu_assembly_machine_log" name="Assembly Cell"
+    <menuitem id="menu_assembly_machine_log" name="Assembly"
               parent="menu_battery_cell_root" action="action_assembly_machine_log"
               sequence="11" groups="base.group_no_one"/>
 
@@ -1240,7 +1240,7 @@
         <field name="res_model">degas.machine.log</field>
         <field name="view_mode">list,form</field>
     </record>
-    <menuitem id="menu_degas_machine_log" name="Degas Machine"
+    <menuitem id="menu_degas_machine_log" name="Degas"
               parent="menu_battery_cell_root" action="action_degas_machine_log"
               sequence="12" groups="base.group_no_one"/>
 
@@ -1365,7 +1365,7 @@
         <field name="res_model">slitting.machine.log</field>
         <field name="view_mode">list,form</field>
     </record>
-    <menuitem id="menu_slitting_machine_log" name="Slitting Machine"
+    <menuitem id="menu_slitting_machine_log" name="Slitting"
               parent="menu_battery_cell_root" action="action_slitting_machine_log"
               sequence="14" groups="base.group_no_one"/>
 </odoo>

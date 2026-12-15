@@ -16,10 +16,16 @@ from datetime import date, time, datetime
 
 _logger = logging.getLogger(__name__)
 
+def _log(*args):
+    """API trace messages -> Odoo log file (logger odoo.addons.battery_cell_api)."""
+    _logger.info(' '.join(str(a) for a in args).strip())
+
+
 def _clean_vals(Log, rec, api_name):
     """Map incoming keys to model fields; tolerate whitespace/newlines and
     garbled keys from the machine (e.g. 'injection_cavity_pressure_ti\\n...\\nme'),
     and drop unknown keys instead of failing the whole request."""
+    _log(api_name, "received:", rec)
     fields_ = {n: f for n, f in Log._fields.items()
                if n not in models.MAGIC_COLUMNS and n != 'display_name'}
     vals = {}
@@ -61,7 +67,7 @@ class BatteryCellAPI(http.Controller):
                 request.env['battery.cell.log'].sudo().create(_clean_vals(request.env['battery.cell.log'].sudo(), battery_data, 'battery.cell.log'))
             return request
         else:
-            print("\n ---------------------Data Not Fount In BatteryCellAPI------------------------- \n")
+            _log("\n ---------------------Data Not Fount In BatteryCellAPI------------------------- \n")
 
 
 
@@ -70,31 +76,31 @@ class InjectionCellAPI(http.Controller):
 
     @http.route('/update_injection_cell', type='json', auth='public', methods=['POST'], csrf=False)
     def update_injection_cell(self, **kwargs):
-        print("\n======================= InjectionCellAPI Called =======================")
+        _log("\n======================= InjectionCellAPI Called =======================")
 
         raw_data = request.httprequest.data
-        print("Raw JSON Received:", raw_data)
+        _log("Raw JSON Received:", raw_data)
 
         data = json.loads(raw_data)
 
         if data:
             injection_data_list = data.get('data', [])
-            print("Parsed Injection Data List:", injection_data_list)
+            _log("Parsed Injection Data List:", injection_data_list)
 
             if injection_data_list:
                 Log = request.env['injection.cell.log'].sudo()
                 created = 0
                 for injection_data in injection_data_list:
                     vals = _clean_vals(Log, injection_data, 'InjectionCellAPI')
-                    print("Creating Record:", vals)
+                    _log("Creating Record:", vals)
                     Log.create(vals)
                     created += 1
-                print("All records successfully created.")
+                _log("All records successfully created.")
                 return {'status': 'success', 'created': created}
             else:
-                print("'data' key is present but list is empty.")
+                _log("'data' key is present but list is empty.")
         else:
-            print("No data found in request.")
+            _log("No data found in request.")
 
 # class CellClampBakingAPI(http.Controller):
 #
@@ -321,22 +327,22 @@ class DegasMachineAPI(http.Controller):
 
     @http.route('/update_degas_machine', type='json', auth='public', methods=['POST'], csrf=False)
     def update_degas_machine(self, **kwargs):
-        print("\n======================= DegasMachineAPI Called =======================")
+        _log("\n======================= DegasMachineAPI Called =======================")
         data = json.loads(request.httprequest.data)
         if data:
             records = data.get('data', [])
             for rec in records:
                 request.env['degas.machine.log'].sudo().create(_clean_vals(request.env['degas.machine.log'].sudo(), rec, 'degas.machine.log'))
-            print("All degas records created.")
+            _log("All degas records created.")
         else:
-            print("No data found in request.")
+            _log("No data found in request.")
 
 
 class AssemblyMachineAPI(http.Controller):
 
     @http.route('/update_assembly_machine', type='json', auth='public', methods=['POST'], csrf=False)
     def update_assembly_machine(self, **kwargs):
-        print("\n======================= AssemblyMachineAPI Called =======================")
+        _log("\n======================= AssemblyMachineAPI Called =======================")
         data = json.loads(request.httprequest.data)
         if data:
             Log = request.env['assembly.machine.log'].sudo()
@@ -344,6 +350,7 @@ class AssemblyMachineAPI(http.Controller):
             records = data if isinstance(data, list) else data.get('data', [])
             created = skipped = 0
             for rec in records:
+                _log("assembly.machine.log received:", rec)
                 vals = {k: v for k, v in rec.items() if k in valid and v not in (None, '')}
                 unknown = set(rec) - valid
                 if unknown:
@@ -356,10 +363,10 @@ class AssemblyMachineAPI(http.Controller):
                     continue
                 Log.create(vals)
                 created += 1
-            print(f"Assembly records created: {created}, duplicates skipped: {skipped}")
+            _log(f"Assembly records created: {created}, duplicates skipped: {skipped}")
             return {'status': 'success', 'created': created, 'skipped': skipped}
         else:
-            print("No data found in request.")
+            _log("No data found in request.")
 
 
 
@@ -367,78 +374,78 @@ class OCVMachineAPI(http.Controller):
 
     @http.route('/update_ocv_machine', type='json', auth='public', methods=['POST'], csrf=False)
     def update_ocv_machine(self, **kwargs):
-        print("\n======================= OCVMachineAPI Called =======================")
+        _log("\n======================= OCVMachineAPI Called =======================")
         data = json.loads(request.httprequest.data)
         if data:
             records = data.get('data', [])
             for rec in records:
                 request.env['ocv.machine.log'].sudo().create(_clean_vals(request.env['ocv.machine.log'].sudo(), rec, 'ocv.machine.log'))
-            print("All OCV records created.")
+            _log("All OCV records created.")
         else:
-            print("No data found in request.")
+            _log("No data found in request.")
 
 
 class SlittingMachineAPI(http.Controller):
 
     @http.route('/update_slitting_machine', type='json', auth='public', methods=['POST'], csrf=False)
     def update_slitting_machine(self, **kwargs):
-        print("\n======================= SlittingMachineAPI Called =======================")
+        _log("\n======================= SlittingMachineAPI Called =======================")
         raw_data = request.httprequest.data
-        print("Raw JSON Received:", raw_data)
+        _log("Raw JSON Received:", raw_data)
         data = json.loads(raw_data)
         if data:
             records = data.get('data', [])
             for rec in records:
-                print("Creating Record:", rec)
+                _log("Creating Record:", rec)
                 request.env['slitting.machine.log'].sudo().create(_clean_vals(request.env['slitting.machine.log'].sudo(), rec, 'slitting.machine.log'))
-            print("All slitting records created.")
+            _log("All slitting records created.")
         else:
-            print("No data found in request.")
+            _log("No data found in request.")
 
 
 class DryingOvenAPI(http.Controller):
 
     @http.route('/update_drying_oven', type='json', auth='public', methods=['POST'], csrf=False)
     def update_drying_oven(self, **kwargs):
-        print("\n======================= DryingOvenAPI Called =======================")
+        _log("\n======================= DryingOvenAPI Called =======================")
         raw_data = request.httprequest.data
-        print("Raw JSON Received:", raw_data)
+        _log("Raw JSON Received:", raw_data)
         data = json.loads(raw_data)
         if data:
             records = data.get('data', [])
             for rec in records:
-                print("Creating Record:", rec)
+                _log("Creating Record:", rec)
                 request.env['drying.oven.log'].sudo().create(_clean_vals(request.env['drying.oven.log'].sudo(), rec, 'drying.oven.log'))
-            print("All drying oven records created.")
+            _log("All drying oven records created.")
         else:
-            print("No data found in request.")
+            _log("No data found in request.")
 
 
 class WindingMachineAPI(http.Controller):
 
     @http.route('/update_winding_machine', type='json', auth='public', methods=['POST'], csrf=False)
     def update_winding_machine(self, **kwargs):
-        print("\n======================= WindingMachineAPI Called =======================")
+        _log("\n======================= WindingMachineAPI Called =======================")
         raw_data = request.httprequest.data
-        print("Raw JSON Received:", raw_data)
+        _log("Raw JSON Received:", raw_data)
         data = json.loads(raw_data)
         if data:
             records = data.get('data', [])
             for rec in records:
-                print("Creating Record:", rec)
+                _log("Creating Record:", rec)
                 request.env['winding.machine.log'].sudo().create(_clean_vals(request.env['winding.machine.log'].sudo(), rec, 'winding.machine.log'))
-            print("All winding machine records created.")
+            _log("All winding machine records created.")
         else:
-            print("No data found in request.")
+            _log("No data found in request.")
 
 
 class OCVMESLogAPI(http.Controller):
 
     @http.route('/update_ocv_mes', type='json', auth='public', methods=['POST'], csrf=False)
     def update_ocv_mes(self, **kwargs):
-        print("\n======================= OCVMESLogAPI Called =======================")
+        _log("\n======================= OCVMESLogAPI Called =======================")
         raw_data = request.httprequest.data
-        print("Raw JSON Received:", raw_data)
+        _log("Raw JSON Received:", raw_data)
         data = json.loads(raw_data)
         if data:
             records = data if isinstance(data, list) else data.get('data', [])
@@ -468,8 +475,8 @@ class OCVMESLogAPI(http.Controller):
                     'end_date_time' : test_data_map.get('END_DATE_TIME', ''),
                     'test_date'     : test_data_map.get('TEST_DATE', ''),
                 }
-                print("Creating OCV MES Record:", flat_rec)
+                _log("Creating OCV MES Record:", flat_rec)
                 request.env['ocv.mes.log'].sudo().create(flat_rec)
-            print(f"All OCV MES records created. Total: {len(records)}")
+            _log(f"All OCV MES records created. Total: {len(records)}")
         else:
-            print("No data found in request.")
+            _log("No data found in request.")

@@ -206,6 +206,7 @@
         <field name="name">Injection Cell Logs</field>
         <field name="res_model">injection.cell.log</field>
         <field name="view_mode">list,form</field>
+        <field name="context">{'group_by': ['create_date:month', 'create_date:day']}</field>
     </record>
 
 
@@ -296,6 +297,7 @@
         <field name="name">Cell Clamp Baking Logs</field>
         <field name="res_model">cell.clamp.baking.log</field>
         <field name="view_mode">list,form</field>
+        <field name="context">{'group_by': ['create_date:month', 'create_date:day']}</field>
     </record>
 
     <menuitem id="menu_cell_clamp_baking_log" name="Baking"
@@ -358,6 +360,7 @@
         <field name="name">Drying Oven Logs</field>
         <field name="res_model">drying.oven.log</field>
         <field name="view_mode">list,form</field>
+        <field name="context">{'group_by': ['create_date:month', 'create_date:day']}</field>
     </record>
     <menuitem id="menu_drying_oven_log" name="Drying Oven"
               parent="menu_battery_cell_root" action="action_drying_oven_log"
@@ -884,6 +887,7 @@
         <field name="name">Winding Machine Logs</field>
         <field name="res_model">winding.machine.log</field>
         <field name="view_mode">list,form</field>
+        <field name="context">{'group_by': ['create_date:month', 'create_date:day']}</field>
     </record>
     <menuitem id="menu_winding_machine_log" name="Winding"
               parent="menu_battery_cell_root" action="action_winding_machine_log"
@@ -953,6 +957,7 @@
         <field name="name">OCV MES Logs</field>
         <field name="res_model">ocv.mes.log</field>
         <field name="view_mode">list,form</field>
+        <field name="context">{'group_by': ['create_date:month', 'create_date:day']}</field>
     </record>
     <menuitem id="menu_ocv_mes_log" name="OCV MES"
               parent="menu_battery_cell_root" action="action_ocv_mes_log"
@@ -1090,6 +1095,7 @@
         <field name="name">Assembly Cell</field>
         <field name="res_model">assembly.machine.log</field>
         <field name="view_mode">list,form</field>
+        <field name="context">{'group_by': ['create_date:month', 'create_date:day']}</field>
     </record>
     <menuitem id="menu_assembly_machine_log" name="Assembly"
               parent="menu_battery_cell_root" action="action_assembly_machine_log"
@@ -1239,6 +1245,7 @@
         <field name="name">Degas Machine</field>
         <field name="res_model">degas.machine.log</field>
         <field name="view_mode">list,form</field>
+        <field name="context">{'group_by': ['create_date:month', 'create_date:day']}</field>
     </record>
     <menuitem id="menu_degas_machine_log" name="Degas"
               parent="menu_battery_cell_root" action="action_degas_machine_log"
@@ -1364,6 +1371,7 @@
         <field name="name">Slitting Machine</field>
         <field name="res_model">slitting.machine.log</field>
         <field name="view_mode">list,form</field>
+        <field name="context">{'group_by': ['create_date:month', 'create_date:day']}</field>
     </record>
     <menuitem id="menu_slitting_machine_log" name="Slitting"
               parent="menu_battery_cell_root" action="action_slitting_machine_log"

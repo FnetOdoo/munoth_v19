@@ -412,13 +412,27 @@ class DryingOvenAPI(http.Controller):
         _log("Raw JSON Received:", raw_data)
         data = json.loads(raw_data)
         if data:
-            records = data.get('data', [])
+            if isinstance(data, list):
+                records = data
+            else:
+                payload = data.get('params', data)
+                payload = payload.get('CommandRequestJson', payload)
+                records = payload.get('data', [])
             for rec in records:
                 _log("Creating Record:", rec)
                 request.env['drying.oven.log'].sudo().create(_clean_vals(request.env['drying.oven.log'].sudo(), rec, 'drying.oven.log'))
-            _log("All drying oven records created.")
-        else:
-            _log("No data found in request.")
+            _log(f"All drying oven records created. Total: {len(records)}")
+            return {
+                "status": True,
+                "Message": f"Drying oven data received successfully. Total: {len(records)}",
+                "Res_Time": datetime.now().strftime("%Y-%m-%dT%H:%M:%S.000"),
+            }
+        _log("No data found in request.")
+        return {
+            "status": False,
+            "Message": "Empty request",
+            "Res_Time": datetime.now().strftime("%Y-%m-%dT%H:%M:%S.000"),
+        }
 
 
 class WindingMachineAPI(http.Controller):

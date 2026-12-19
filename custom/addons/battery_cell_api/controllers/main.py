@@ -448,7 +448,12 @@ class OCVMESLogAPI(http.Controller):
         _log("Raw JSON Received:", raw_data)
         data = json.loads(raw_data)
         if data:
-            records = data if isinstance(data, list) else data.get('data', [])
+            if isinstance(data, list):
+                records = data
+            else:
+                payload = data.get('params', data)
+                payload = payload.get('CommandRequestJson', payload)
+                records = payload.get('data', [])
             for rec in records:
                 # Flatten TestData array (ItemCode/Value pairs) into top-level fields
                 test_data_map = {
@@ -478,5 +483,14 @@ class OCVMESLogAPI(http.Controller):
                 _log("Creating OCV MES Record:", flat_rec)
                 request.env['ocv.mes.log'].sudo().create(flat_rec)
             _log(f"All OCV MES records created. Total: {len(records)}")
-        else:
-            _log("No data found in request.")
+            return {
+                "status": True,
+                "Message": f"OCV data received successfully. Total: {len(records)}",
+                "Res_Time": datetime.now().strftime("%Y-%m-%dT%H:%M:%S.000"),
+            }
+        _log("No data found in request.")
+        return {
+            "status": False,
+            "Message": "Empty request",
+            "Res_Time": datetime.now().strftime("%Y-%m-%dT%H:%M:%S.000"),
+        }

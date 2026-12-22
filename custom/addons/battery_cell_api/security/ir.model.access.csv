@@ -9,3 +9,4 @@ access_slitting_machine_log_user,slitting.machine.log,model_slitting_machine_log
 access_drying_oven_log_user,drying.oven.log,model_drying_oven_log,base.group_user,1,1,1,1
 access_winding_machine_log_user,winding.machine.log,model_winding_machine_log,base.group_user,1,1,1,1
 access_ocv_mes_log_user,ocv.mes.log,model_ocv_mes_log,base.group_user,1,1,1,1
+access_mes_formation_log_user,mes.formation.log,model_mes_formation_log,base.group_user,1,1,1,1

@@ -11,6 +11,7 @@
     "data": [
         "security/ir.model.access.csv",
         "views/battery_cell_log_view.xml",
+        "views/mes_formation_log_view.xml",
     ],
     "assets": {},
     "installable": True,

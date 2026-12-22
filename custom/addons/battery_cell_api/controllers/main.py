@@ -133,7 +133,7 @@ class InjectionCellAPI(http.Controller):
 
 class CellClampBakingAPI(http.Controller):
 
-    @http.route(['/update_cell_clamp_baking', '/update_mes_formation'], type='json', auth='public', methods=['POST'],
+    @http.route(['/update_cell_clamp_baking'], type='json', auth='public', methods=['POST'],
                 csrf=False)
     def update_cell_clamp_baking(self, **kwargs):
         # print("\n======================= CellClampBakingAPI Called ===================")
@@ -508,3 +508,17 @@ class OCVMESLogAPI(http.Controller):
             "Message": "Empty request",
             "Res_Time": datetime.now().strftime("%Y-%m-%dT%H:%M:%S.000"),
         }
+
+
+class MesFormationAPI(http.Controller):
+
+    @http.route('/update_mes_formation', type='json', auth='public', methods=['POST'], csrf=False)
+    def update_mes_formation(self, **kwargs):
+        data = json.loads(request.httprequest.data or b'{}')
+        records = data.get('data') or []
+        Log = request.env['mes.formation.log'].sudo()
+        allowed = set(Log._fields) - set(models.MAGIC_COLUMNS) - {'display_name'}
+        vals_list = [{k: v for k, v in rec.items() if k in allowed}
+                     for rec in records if isinstance(rec, dict)]
+        created = Log.create(vals_list) if vals_list else Log
+        return {'status': 'success', 'created': len(created)}

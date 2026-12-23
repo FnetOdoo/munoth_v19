@@ -505,22 +505,10 @@
                                 </u>
                             </center>
                             <br/>
-                            <div style="font-size:14px;line-height:1.35;text-align:justify;">
-                                <p style="margin:0 0 6px 0;">1. The Purchase order may be accepted either through e-mail, fax, post or courier.</p>
-                                <p style="margin:0 0 6px 0;">2. Prices, terms &amp; conditions as mentioned in the Purchase Order shall be final and binding. Any modification to the terms and conditions of the Purchase Order shall be in writing with the mutual consent of both the parties.</p>
-                                <p style="margin:0 0 6px 0;">3. The Vendor shall deliver the materials within the due date as specified in the Purchase Order. All the deliveries are to be made from 9:00am to 6:00pm on weekdays (Monday to Saturday). In the event of delayed delivery, Munoth Industries Limited reserve the right to cancel the order and claim loss or damages arising out of such delay. Any demurrage due to late receipt of goods/services shall be debited to the Vendor's account.</p>
-                                <p style="margin:0 0 6px 0;">4. The supply of materials /services should be strictly in accordance with requirements and specifications as mentioned in the Purchase Order.</p>
-                                <p style="margin:0 0 6px 0;">5. Payment shall be made as per agreed terms and conditions as specified in the Purchase Order only for the materials/services received &amp; accepted by Munoth Industries Limited.</p>
-                                <p style="margin:0 0 6px 0;">6. In case of failure in availing input tax credit by Munoth Industries Limited or any input tax credit availed by Munoth Industries Limited is subsequently reversed, due to any default or delay in payment or deposit of any tax amount with the appropriate authority or delay in filing of returns, forms, documents, undertakings etc. and/or any non-compliance/ nondisclosure on the part of the Vendor then the Vendor shall be liable to compensate Munoth Industries Limited for the amount of such input tax of which credit is denied or reversed and also applicable statutory interest and penalties thereon.</p>
-                                <p style="margin:0 0 6px 0;">7. Notwithstanding anything to the contrary, the total liability of Munoth Industries Limited under the Purchase Order shall not exceed the total value as mentioned in the Purchase Order.</p>
-                                <p style="margin:0 0 6px 0;">8. The requirement of verification of the product at the supplier premises if applicable for the ordered product will be carried out on case-to-case basis</p>
-                                <p style="margin:0 0 6px 0;">9. All the supplies shall be accompanied by the delivery challan and other commercial documents.</p>
-                                <p style="margin:0 0 6px 0;">10. All the transport vehicles need to comply to the emission specified by Central Motor Vehicle Rules, 1989 and need to obtain renewed emission certificates issued by the competent authority.</p>
-                                <p style="margin:0 0 6px 0;">11. All the transport vehicles in company premises should follow the traffic rules strictly and the speed limit should be less than 20 kmph as applicable if transportation is in supplier scope.</p>
-                                <p style="margin:0 0 6px 0;">12. If any damages happened by vendors approved transporter during transit and in the premises of company shall be borne by vendors account.</p>
-                                <p style="margin:0 0 6px 0;">13. Hazardous Materials : if goods or services provided by seller under this purchase order involve handling, cleanup, treatment, storage and or disposal of Hazardous substances including, but not limited to hazardous materials or hazardous waste, seller shall only assign individuals to handle any such hazardous substances, who meet the current training requirements for hazardous waste operations and emergency response standard, as required by the occupational health and safety administration.</p>
-                                <p style="margin:0 0 6px 0;">14. Material Safety Data Sheet: An appropriate material safety data sheet (MSDS) and labelling, as and if required by law, will precede or accompany each shipment by the supplier. Further, the supplier shall send it to the buyer to update MSDS and labelling as required by law.</p>
-                                <p style="margin:0 0 6px 0;">15. All Disputes are Subject to Tirupati, Andhra Pradesh Jurisdiction Only</p>
+                            <t t-set="po_terms" t-value="o.env['purchase.terms'].sudo().search([])"/>
+                            <t t-set="term_fs" t-value="13 if len(po_terms) &gt; 15 else 14"/>
+                            <div t-attf-style="font-size:{{term_fs}}px;line-height:1.35;text-align:justify;">
+                                <p t-foreach="po_terms" t-as="term" style="margin:0 0 6px 0;"><t t-out="term_index + 1"/>. <t t-out="term.name"/></p>
                             </div>
                         </div>
                     </div>

@@ -1,22 +1,46 @@
 <odoo>
+    <!-- Standard Terms & Conditions printed on the PO (Purchase Vendor Report).
+         noupdate: users maintain the text in Purchase > Configuration > Purchase Terms. -->
+    <data noupdate="1">
+        <record id="purchase_term_std_01" model="purchase.terms">
+            <field name="sequence">1</field>
+            <field name="name">The Purchase order may be accepted either through e-mail, fax, post or courier.</field>
+        </record>
+        <record id="purchase_term_std_02" model="purchase.terms">
+            <field name="sequence">2</field>
+            <field name="name">Prices, terms &amp; conditions as mentioned in the Purchase Order shall be final and binding. Any modification to the terms and conditions of the Purchase Order shall be in writing with the mutual consent of both the parties.</field>
+        </record>
+        <record id="purchase_term_std_03" model="purchase.terms">
+            <field name="sequence">3</field>
+            <field name="name">The Vendor shall deliver the materials within the due date as specified in the Purchase Order. All the deliveries are to be made from 9:00am to 6:00pm on weekdays (Monday to Saturday). In the event of delayed delivery, Munoth Industries Limited reserve the right to cancel the order and claim loss or damages arising out of such delay. Any demurrage due to late receipt of goods/services shall be debited to the Vendor's account.</field>
+        </record>
+        <record id="purchase_term_std_04" model="purchase.terms">
+            <field name="sequence">4</field>
+            <field name="name">The supply of materials /services should be strictly in accordance with requirements and specifications as mentioned in the Purchase Order.</field>
+        </record>
+        <record id="purchase_term_std_05" model="purchase.terms">
+            <field name="sequence">5</field>
+            <field name="name">Payment shall be made as per agreed terms and conditions as specified in the Purchase Order only for the materials/services received &amp; accepted by Munoth Industries Limited.</field>
+        </record>
+        <record id="purchase_term_std_06" model="purchase.terms">
+            <field name="sequence">6</field>
+            <field name="name">In case of failure in availing input tax credit by Munoth Industries Limited or any input tax credit availed by Munoth Industries Limited is subsequently reversed, due to any default or delay in payment or deposit of any tax amount with the appropriate authority or delay in filing of returns, forms, documents, undertakings etc. and/or any non-compliance/ nondisclosure on the part of the Vendor then the Vendor shall be liable to compensate Munoth Industries Limited for the amount of such input tax of which credit is denied or reversed and also applicable statutory interest and penalties thereon.</field>
+        </record>
+        <record id="purchase_term_std_07" model="purchase.terms">
+            <field name="sequence">7</field>
+            <field name="name">Notwithstanding anything to the contrary, the total liability of Munoth Industries Limited under the Purchase Order shall not exceed the total value as mentioned in the Purchase Order.</field>
+        </record>
+        <record id="purchase_term_std_08" model="purchase.terms">
+            <field name="sequence">8</field>
+            <field name="name">The requirement of verification of the product at the supplier premises if applicable for the ordered product will be carried out on case-to-case basis</field>
+        </record>
+        <record id="purchase_term_std_09" model="purchase.terms">
+            <field name="sequence">9</field>
+            <field name="name">All the supplies shall be accompanied by the delivery challan and other commercial documents.</field>
+        </record>
+    </data>
+    <!-- runs on every upgrade: strips typed numbers, puts manually added terms after 1-9 -->
     <data>
-        <record id="purchase_data_po_order" model='purchase.terms'>
-            <field name="name">1.Please mention Purchase Order No in the invoice.</field>
-        </record>
-        <record id="purchase_data" model='purchase.terms'>
-            <field name="name">2.All deliveries to be made to the shipping address mentioned above.</field>
-        </record>
-        <record id="purchase_data_reserve_reject" model='purchase.terms'>
-            <field name="name">3.We reserve the right to reject the goods that are not in good order or condition as determined by our quality control.</field>
-        </record>
-        <record id="purchase_data_Delivery" model='purchase.terms'>
-            <field name="name">4.Delivery:Immediate.</field>
-        </record>
-        <record id="purchase_data_payment" model='purchase.terms'>
-            <field name="name">5.payment:100% advance.</field>
-        </record>
-        <record id="purchase_data_gst" model='purchase.terms'>
-            <field name="name">6.GST as applicable as per laws.</field>
-        </record>
+        <function model="purchase.terms" name="_renumber_terms"/>
     </data>
 </odoo>

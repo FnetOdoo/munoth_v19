@@ -182,13 +182,27 @@
         </field>
     </record>
 
+    <record id="view_purchase_term_list" model="ir.ui.view">
+        <field name="name">purchase_term_list</field>
+        <field name="model">purchase.terms</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+
     <record id="view_purchase_term_form" model="ir.ui.view">
         <field name="name">purchase_term_form</field>
         <field name="model">purchase.terms</field>
         <field name="arch" type="xml">
             <form>
                 <sheet>
-                    <field name="name"/>
+                    <group>
+                        <field name="sequence" string="No."/>
+                        <field name="name"/>
+                    </group>
                     <!--                    <field name="shipping_address"/>-->
                     <!--                    <field name="reserve_reject"/>-->
                     <!--                    <field name="Delivery"/>-->

@@ -1,3 +1,4 @@
+import re
 from odoo import models, fields, api, _
 from odoo.exceptions import UserError, ValidationError
 
@@ -367,9 +368,32 @@ class StockPickingType(models.Model):
 class PurchaseTerms(models.Model):
     _name = 'purchase.terms'
     _description = 'Purchase Terms'
+    _order = 'sequence, id'
 
     # value_id=fields.Many2one('purchase.order')
+    sequence = fields.Integer(default=100)
     name = fields.Char()
+
+    @api.model
+    def _renumber_terms(self):
+        """Strip typed numbers like '7.* ' from names (the PO report numbers the
+        lines itself) and renumber all terms 1..n in their current order."""
+        # old module terms (Commercial Terms 1-6) are replaced by purchase_term_std_*
+        old = self.env['ir.model.data'].sudo().search([
+            ('module', '=', 'sale_proforma'), ('model', '=', self._name),
+            ('name', 'in', ['purchase_data_po_order', 'purchase_data',
+                            'purchase_data_reserve_reject', 'purchase_data_Delivery',
+                            'purchase_data_payment', 'purchase_data_gst'])])
+        self.sudo().browse(old.mapped('res_id')).exists().unlink()
+        for no, term in enumerate(self.sudo().search([]), 1):
+            clean = re.sub(r'^\s*\d+\s*\.\s*\*?\s*', '', term.name or '')
+            vals = {}
+            if clean != term.name:
+                vals['name'] = clean
+            if term.sequence != no:
+                vals['sequence'] = no
+            if vals:
+                term.write(vals)
 
 
 class PurchaseOrder(models.Model):

@@ -126,13 +126,13 @@
                             <!-- PO pages: PO Doc/Rev/Date. Standard Terms & Conditions page (tc_page):
                                  PO Terms & Condition Doc/Rev/Date. PO values, else company Document Revision Details -->
                             <strong>Doc No:</strong>
-                            <span t-esc="(o.po_doc_no or company.po_doc_no) if tc_page else (o.doc_no or company.doc_no)"/>
+                            <span t-esc="(company.po_doc_no or o.po_doc_no) if tc_page else (o.doc_no or company.doc_no)"/>
                             <br/>
                             <strong>Rev No:</strong>
-                            <span t-esc="(o.po_rev_no or company.po_rev_no) if tc_page else (o.rev_no or company.rev_no)"/>
+                            <span t-esc="(company.po_rev_no or o.po_rev_no) if tc_page else (o.rev_no or company.rev_no)"/>
                             <br/>
                             <strong>Date:</strong>
-                            <span t-esc="(o.po_rev_date or company.po_rev_date) if tc_page else (o.rev_date or company.rev_date)"
+                            <span t-esc="(company.po_rev_date or o.po_rev_date) if tc_page else (o.rev_date or company.rev_date)"
                                   t-options='{"widget": "date","format": "dd-MM-yyyy"}'/>
                         </div>
                     </div>

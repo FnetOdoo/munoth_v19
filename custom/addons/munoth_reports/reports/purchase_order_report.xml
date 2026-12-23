@@ -97,7 +97,7 @@
                             <img t-if="company.logo" t-att-src="image_data_uri(company.logo)" style="width:90px;"
                                  alt="Logo"/>
                         </div>
-                        <div class=" company_address" style="width:50%; padding-left: 20px; ">
+                        <div class=" company_address" style="width:65%; padding-left: 20px; ">
                             <div style="font-size: 16px; text-transform: uppercase; color:#636363;">
                                 <span t-field="company.name"/>
                             </div>
@@ -122,25 +122,18 @@
                                 </strong>
                             </div>
                         </div>
-                        <div id="po_header" style="width:40%; font-size: 14px;color:#636363;">
-                            <!-- Same on every page: PO doc/rev/date (left) and PO Terms & Condition doc/rev/date (right).
-                                 PO record values, falling back to the company's Document Revision Details -->
-                            <div style="display:inline-block; vertical-align:top; width:49%;">
-                                <strong>PO</strong>
-                                <div style="padding-left:15px;">
-                                    <strong>Doc No:</strong> <span t-esc="o.doc_no or company.doc_no"/><br/>
-                                    <strong>Rev No:</strong> <span t-esc="o.rev_no or company.rev_no"/><br/>
-                                    <strong>Date:</strong> <span t-esc="o.rev_date or company.rev_date" t-options='{"widget": "date","format": "dd-MM-yyyy"}'/>
-                                </div>
-                            </div>
-                            <div style="display:inline-block; vertical-align:top; width:49%;">
-                                <strong>PO T&amp;C</strong>
-                                <div style="padding-left:15px;">
-                                    <strong>Doc No:</strong> <span t-esc="o.po_doc_no or company.po_doc_no"/><br/>
-                                    <strong>Rev No:</strong> <span t-esc="o.po_rev_no or company.po_rev_no"/><br/>
-                                    <strong>Date:</strong> <span t-esc="o.po_rev_date or company.po_rev_date" t-options='{"widget": "date","format": "dd-MM-yyyy"}'/>
-                                </div>
-                            </div>
+                        <div id="po_header" style="width:25%; font-size: 16px;color:#636363;">
+                            <!-- PO pages: PO Doc/Rev/Date. Standard Terms & Conditions page (tc_page):
+                                 PO Terms & Condition Doc/Rev/Date. PO values, else company Document Revision Details -->
+                            <strong>Doc No:</strong>
+                            <span t-esc="(o.po_doc_no or company.po_doc_no) if tc_page else (o.doc_no or company.doc_no)"/>
+                            <br/>
+                            <strong>Rev No:</strong>
+                            <span t-esc="(o.po_rev_no or company.po_rev_no) if tc_page else (o.rev_no or company.rev_no)"/>
+                            <br/>
+                            <strong>Date:</strong>
+                            <span t-esc="(o.po_rev_date or company.po_rev_date) if tc_page else (o.rev_date or company.rev_date)"
+                                  t-options='{"widget": "date","format": "dd-MM-yyyy"}'/>
                         </div>
                     </div>
                     <br/>
@@ -503,7 +496,9 @@
         <!-- Main entry-point template: iterates docs, renders PO page then Terms page -->
         <template id="purchase_order_to_vendor_munoth_report">
             <t t-foreach="docs" t-as="o">
+                <t t-set="tc_page" t-value="False"/>
                 <t t-call="munoth_reports.purchase_order_to_vendor_munoth_report_new"/>
+                <t t-set="tc_page" t-value="True"/>
                 <t t-call="munoth_reports.external_layout_striped_po">
                     <div class="page">
                         <div style="color:#636363;">

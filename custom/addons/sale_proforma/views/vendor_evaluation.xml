@@ -271,5 +271,5 @@
 
     <menuitem id="menu_vendor_Evaluation" name="Vendor Evaluation" action="action_vendor_evaluation" parent="purchase.menu_procurement_management" sequence="16"/>
     <menuitem id="menu_rack_list" name="Rack List" action="action_rack_list" parent="stock.menu_product_in_config_stock" sequence="51"/>
-    <menuitem id="menu_tag" name="Purchase Terms" action="action_purchase_terms" parent="purchase_approval.menu_purchase_approval" sequence="104"/>
+    <menuitem id="menu_tag" name="Purchase Terms" action="action_purchase_terms" parent="purchase_approval.menu_purchase_approval" sequence="104" groups="purchase.group_purchase_manager"/>
 </odoo>

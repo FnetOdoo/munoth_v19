@@ -125,24 +125,22 @@
                         <div id="po_header" style="width:40%; font-size: 14px;color:#636363;">
                             <!-- Same on every page: PO doc/rev/date (left) and PO Terms & Condition doc/rev/date (right).
                                  PO record values, falling back to the company's Document Revision Details -->
-                            <table style="width:100%; border-collapse:collapse; color:#636363;">
-                                <tr>
-                                    <td style="padding:0 6px 2px 0;"><strong>PO :</strong></td>
-                                    <td style="padding:0 0 2px 6px; border-left:1px solid #ccc;"><strong>PO T&amp;C :</strong></td>
-                                </tr>
-                                <tr>
-                                    <td style="padding-right:6px;"><strong>Doc No:</strong> <span t-esc="o.doc_no or company.doc_no"/></td>
-                                    <td style="padding-left:6px; border-left:1px solid #ccc;"><strong>Doc No:</strong> <span t-esc="o.po_doc_no or company.po_doc_no"/></td>
-                                </tr>
-                                <tr>
-                                    <td style="padding-right:6px;"><strong>Rev No:</strong> <span t-esc="o.rev_no or company.rev_no"/></td>
-                                    <td style="padding-left:6px; border-left:1px solid #ccc;"><strong>Rev No:</strong> <span t-esc="o.po_rev_no or company.po_rev_no"/></td>
-                                </tr>
-                                <tr>
-                                    <td style="padding-right:6px;"><strong>Date:</strong> <span t-esc="o.rev_date or company.rev_date" t-options='{"widget": "date","format": "dd-MM-yyyy"}'/></td>
-                                    <td style="padding-left:6px; border-left:1px solid #ccc;"><strong>Date:</strong> <span t-esc="o.po_rev_date or company.po_rev_date" t-options='{"widget": "date","format": "dd-MM-yyyy"}'/></td>
-                                </tr>
-                            </table>
+                            <div style="display:inline-block; vertical-align:top; width:49%;">
+                                <strong>PO :</strong>
+                                <div style="padding-left:15px;">
+                                    <strong>Doc No:</strong> <span t-esc="o.doc_no or company.doc_no"/><br/>
+                                    <strong>Rev No:</strong> <span t-esc="o.rev_no or company.rev_no"/><br/>
+                                    <strong>Date:</strong> <span t-esc="o.rev_date or company.rev_date" t-options='{"widget": "date","format": "dd-MM-yyyy"}'/>
+                                </div>
+                            </div>
+                            <div style="display:inline-block; vertical-align:top; width:49%;">
+                                <strong>PO T&amp;C :</strong>
+                                <div style="padding-left:15px;">
+                                    <strong>Doc No:</strong> <span t-esc="o.po_doc_no or company.po_doc_no"/><br/>
+                                    <strong>Rev No:</strong> <span t-esc="o.po_rev_no or company.po_rev_no"/><br/>
+                                    <strong>Date:</strong> <span t-esc="o.po_rev_date or company.po_rev_date" t-options='{"widget": "date","format": "dd-MM-yyyy"}'/>
+                                </div>
+                            </div>
                         </div>
                     </div>
                     <br/>

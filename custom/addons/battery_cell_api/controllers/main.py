@@ -514,11 +514,58 @@ class MesFormationAPI(http.Controller):
 
     @http.route('/update_mes_formation', type='json', auth='public', methods=['POST'], csrf=False)
     def update_mes_formation(self, **kwargs):
-        data = json.loads(request.httprequest.data or b'{}')
-        records = data.get('data') or []
+        _log("======================= MesFormationAPI Called =======================")
+        raw = request.httprequest.data or b''
+        try:
+            data = json.loads(raw or b'{}')
+        except Exception as e:
+            _logger.warning("mes.formation.log: invalid JSON (%s): %r", e, raw[:500])
+            return {'status': False, 'created': 0, 'message': 'Invalid JSON'}
+        _log("mes.formation.log received:", data)
+
+        # Accepted shapes:
+        #   {"data": [...]}, [...], {...single record...}
+        #   any of these inside JSON-RPC {"params": ...}
+        #   MES shape {"CommandRequestJson": {"EquipmentInfo": {"data": [...]} or [{"data": [...]}, ...]}}
+        if isinstance(data, dict) and isinstance(data.get('params'), (dict, list)):
+            data = data['params']
+        if isinstance(data, dict) and isinstance(data.get('CommandRequestJson'), dict):
+            data = data['CommandRequestJson'].get('EquipmentInfo') or {}
+        if isinstance(data, list) and data and all(isinstance(d, dict) and 'data' in d for d in data):
+            records = [r for d in data for r in (d.get('data') or [])]   # list of EquipmentInfo blocks
+        elif isinstance(data, list):
+            records = data
+        elif isinstance(data, dict) and 'data' in data:
+            records = data.get('data') or []
+            if isinstance(records, dict):
+                records = [records]
+        elif isinstance(data, dict) and data:
+            records = [data]                                              # single record
+        else:
+            records = []
+
         Log = request.env['mes.formation.log'].sudo()
-        allowed = set(Log._fields) - set(models.MAGIC_COLUMNS) - {'display_name'}
-        vals_list = [{k: v for k, v in rec.items() if k in allowed}
-                     for rec in records if isinstance(rec, dict)]
-        created = Log.create(vals_list) if vals_list else Log
-        return {'status': 'success', 'created': len(created)}
+        created = failed = 0
+        for rec in records:
+            if not isinstance(rec, dict):
+                _logger.warning("mes.formation.log: skipped non-record item %r", rec)
+                failed += 1
+                continue
+            vals = _clean_vals(Log, rec, 'mes.formation.log')
+            if not vals:
+                _logger.warning("mes.formation.log: no known fields in record %r", rec)
+                failed += 1
+                continue
+            try:
+                with request.env.cr.savepoint():
+                    Log.create(vals)
+                created += 1
+            except Exception as e:
+                _logger.warning("mes.formation.log: create failed (%s) for %r", e, vals)
+                failed += 1
+
+        _log(f"MES Formation records created: {created}, failed: {failed}")
+        if not created:
+            return {'status': False, 'created': 0, 'failed': failed,
+                    'message': 'No records saved - check payload format / field names (see server log)'}
+        return {'status': 'success', 'created': created, 'failed': failed}

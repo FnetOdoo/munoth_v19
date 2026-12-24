@@ -21,16 +21,19 @@ def _log(*args):
     _logger.info(' '.join(str(a) for a in args).strip())
 
 
-def _clean_vals(Log, rec, api_name):
+def _clean_vals(Log, rec, api_name, log_rec=True):
     """Map incoming keys to model fields; tolerate whitespace/newlines and
     garbled keys from the machine (e.g. 'injection_cavity_pressure_ti\\n...\\nme'),
     and drop unknown keys instead of failing the whole request."""
-    _log(api_name, "received:", rec)
+    if log_rec:
+        _log(api_name, "received:", rec)
     fields_ = {n: f for n, f in Log._fields.items()
                if n not in models.MAGIC_COLUMNS and n != 'display_name'}
     vals = {}
     for key, value in rec.items():
         name = re.sub(r'\s+', '', str(key))
+        if name not in fields_ and name.lower() in fields_:
+            name = name.lower()
         if name not in fields_:
             # garbled key: take the longest real field name it ends with
             match = max((f for f in fields_ if name.endswith(f)), key=len, default=None)
@@ -521,28 +524,39 @@ class MesFormationAPI(http.Controller):
         except Exception as e:
             _logger.warning("mes.formation.log: invalid JSON (%s): %r", e, raw[:500])
             return {'status': False, 'created': 0, 'message': 'Invalid JSON'}
-        _log("mes.formation.log received:", data)
+        txt = str(data)
+        _log("mes.formation.log received (%d chars):" % len(txt),
+             txt if len(txt) <= 3000 else txt[:1500] + ' ... ' + txt[-800:])
 
-        # Accepted shapes:
-        #   {"data": [...]}, [...], {...single record...}
-        #   any of these inside JSON-RPC {"params": ...}
-        #   MES shape {"CommandRequestJson": {"EquipmentInfo": {"data": [...]} or [{"data": [...]}, ...]}}
-        if isinstance(data, dict) and isinstance(data.get('params'), (dict, list)):
-            data = data['params']
-        if isinstance(data, dict) and isinstance(data.get('CommandRequestJson'), dict):
-            data = data['CommandRequestJson'].get('EquipmentInfo') or {}
-        if isinstance(data, list) and data and all(isinstance(d, dict) and 'data' in d for d in data):
-            records = [r for d in data for r in (d.get('data') or [])]   # list of EquipmentInfo blocks
-        elif isinstance(data, list):
-            records = data
-        elif isinstance(data, dict) and 'data' in data:
-            records = data.get('data') or []
-            if isinstance(records, dict):
-                records = [records]
-        elif isinstance(data, dict) and data:
-            records = [data]                                              # single record
-        else:
-            records = []
+        # The machine sends {"CommandRequestJson": {..., "data": [...]}, "CommandID": ...}
+        # (possibly inside JSON-RPC "params" / "EquipmentInfo"). Find the first "data"
+        # list anywhere in the payload; a bare record dict is accepted as one record.
+        def _find_records(node, depth=0):
+            if depth > 6:
+                return None
+            if isinstance(node, dict):
+                if isinstance(node.get('data'), list):
+                    return node['data']
+                for v in node.values():
+                    if isinstance(v, (dict, list)):
+                        found = _find_records(v, depth + 1)
+                        if found is not None:
+                            return found
+            elif isinstance(node, list):
+                if node and all(isinstance(x, dict) and 'data' not in x for x in node):
+                    return node
+                out = []
+                for x in node:
+                    found = _find_records(x, depth + 1)
+                    if found:
+                        out.extend(found)
+                return out or None
+            return None
+
+        records = _find_records(data)
+        if records is None:
+            records = [data] if isinstance(data, dict) and data else []
+        _log(f"mes.formation.log: {len(records)} record(s) found in payload")
 
         Log = request.env['mes.formation.log'].sudo()
         created = failed = 0
@@ -551,7 +565,7 @@ class MesFormationAPI(http.Controller):
                 _logger.warning("mes.formation.log: skipped non-record item %r", rec)
                 failed += 1
                 continue
-            vals = _clean_vals(Log, rec, 'mes.formation.log')
+            vals = _clean_vals(Log, rec, 'mes.formation.log', log_rec=False)
             if not vals:
                 _logger.warning("mes.formation.log: no known fields in record %r", rec)
                 failed += 1
